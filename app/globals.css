@@ -1,0 +1,362 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+ * Tokens do Tailwind.
+ *
+ * Nenhum hex de marca mora aqui: cada token aponta para a custom property
+ * `--cv-*` emitida por app/theme.ts no <head>. O fallback é palavra-chave do
+ * CSS, nunca uma cor de marca — se a injeção do tema falhar, a página fica
+ * legível em vez de perder a cor por completo.
+ *
+ * Duas famílias de token:
+ *   - FIXOS: `accent` (amarelo), `night` (roxo), `dusk`, `sand`, `lilac`.
+ *     Mesma cor em qualquer seção. `text-night` é "texto roxo sobre chapa
+ *     amarela": botão, marquee, chapa de impacto.
+ *   - DE TOM: `surface`, `surface-alt`, `ink`, `ink-muted`, `line`,
+ *     `line-strong`, `accent-ink`, `danger`. Os valores abaixo são os do roxo
+ *     (o tom dominante, manual 03.2); as classes `tone-*` mais abaixo os
+ *     redefinem por seção, e todo `bg-surface`/`text-ink`/`border-line`
+ *     dentro dela acompanha.
+ *
+ * Regra de uso da paleta (manual 03.3):
+ *   - o roxo domina; o neutro entra onde há leitura longa; o amarelo é chapa
+ *     pontual e PREENCHIMENTO (botão, marquee, marcador, sol);
+ *   - como texto, use `text-accent-ink`: é amarelo no roxo e roxo crepúsculo
+ *     no claro — amarelo sobre claro é uso proibido da marca.
+ * ------------------------------------------------------------------------- */
+@theme {
+  --color-accent: var(--cv-sun, gold);
+  --color-night: var(--cv-night, indigo);
+  --color-dusk: var(--cv-dusk, purple);
+  --color-sand: var(--cv-sand, white);
+  --color-lilac: var(--cv-lilac, lavender);
+
+  --color-surface: var(--cv-night, indigo);
+  --color-surface-alt: var(--cv-dusk, purple);
+  --color-ink: var(--cv-sand, white);
+  --color-ink-muted: color-mix(in srgb, var(--cv-sand, white) 74%, transparent);
+  --color-line: color-mix(in srgb, var(--cv-sand, white) 14%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--cv-sand, white) 28%, transparent);
+  --color-accent-ink: var(--cv-sun, gold);
+  --color-danger: var(--cv-danger-on-dark, salmon);
+
+  /* Famílias carregadas via next/font em app/fonts.ts. Chamada (headline,
+     número de cartaz) em `--ff-display`; corpo e labels em `--ff-body`. Hoje
+     as duas são a Archivo — a display muda de largura pelo `font-stretch` —
+     até a Gendy chegar (PENDÊNCIA 1). */
+  --font-display: var(--ff-display, var(--ff-body)), "Arial Black", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--ff-body), ui-sans-serif, system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-condensed: var(--ff-body), ui-sans-serif, system-ui, "Helvetica Neue", Arial, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --radius-control: var(--cv-radius-control, 0.625rem);
+  --radius-card: var(--cv-radius-card, 1.125rem);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      scroll-behavior: auto;
+    }
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-night);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Tons de seção
+ *
+ * Cada classe redefine os tokens DE TOM para o que está dentro dela. Quem
+ * aplica é a <Section> (prop `tone`), o header e o rodapé — componente nenhum
+ * escolhe cor pela seção em que está.
+ * ------------------------------------------------------------------------ */
+
+/** Roxo: o tom dominante. Repete o @theme para poder voltar a ele dentro de
+    um bloco claro. Aqui o amarelo é texto de destaque. */
+@utility tone-night {
+  color-scheme: dark;
+  --color-surface: var(--cv-night);
+  --color-surface-alt: var(--cv-dusk);
+  --color-ink: var(--cv-sand);
+  --color-ink-muted: color-mix(in srgb, var(--cv-sand) 74%, transparent);
+  --color-line: color-mix(in srgb, var(--cv-sand) 14%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--cv-sand) 28%, transparent);
+  --color-accent-ink: var(--cv-sun);
+  --color-danger: var(--cv-danger-on-dark);
+}
+
+/** Roxo fundo: header e rodapé, o degrau abaixo do roxo. */
+@utility tone-deep {
+  color-scheme: dark;
+  --color-surface: var(--cv-night-deep);
+  --color-surface-alt: var(--cv-night);
+  --color-ink: var(--cv-sand);
+  --color-ink-muted: color-mix(in srgb, var(--cv-sand) 72%, transparent);
+  --color-line: color-mix(in srgb, var(--cv-sand) 12%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--cv-sand) 24%, transparent);
+  --color-accent-ink: var(--cv-sun);
+  --color-danger: var(--cv-danger-on-dark);
+}
+
+/** Neutro: leitura longa. O destaque de texto vira o roxo crepúsculo. */
+@utility tone-sand {
+  color-scheme: light;
+  --color-surface: var(--cv-sand);
+  --color-surface-alt: var(--cv-lilac);
+  --color-ink: var(--cv-night);
+  --color-ink-muted: color-mix(in srgb, var(--cv-night) 76%, transparent);
+  --color-line: color-mix(in srgb, var(--cv-night) 14%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--cv-night) 28%, transparent);
+  --color-accent-ink: var(--cv-dusk);
+  --color-danger: var(--cv-danger);
+}
+
+/** Lilás: intervalo entre seções claras. O degrau volta a ser o neutro. */
+@utility tone-lilac {
+  color-scheme: light;
+  --color-surface: var(--cv-lilac);
+  --color-surface-alt: var(--cv-sand);
+  --color-ink: var(--cv-night);
+  --color-ink-muted: color-mix(in srgb, var(--cv-night) 78%, transparent);
+  --color-line: color-mix(in srgb, var(--cv-night) 16%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--cv-night) 30%, transparent);
+  --color-accent-ink: var(--cv-dusk);
+  --color-danger: var(--cv-danger);
+}
+
+/** Amarelo: a chapa de impacto. Tudo vira roxo sobre o sol (manual: "roxo
+    sobre amarelo", a versão positiva da marca). */
+@utility tone-sun {
+  color-scheme: light;
+  --color-surface: var(--cv-sun);
+  --color-surface-alt: var(--cv-sun);
+  --color-ink: var(--cv-night);
+  --color-ink-muted: color-mix(in srgb, var(--cv-night) 80%, transparent);
+  --color-line: color-mix(in srgb, var(--cv-night) 18%, transparent);
+  --color-line-strong: color-mix(in srgb, var(--cv-night) 32%, transparent);
+  --color-accent-ink: var(--cv-night);
+  --color-danger: var(--cv-danger);
+}
+
+/* --------------------------------------------------------------------------
+ * Utilitários compartilhados
+ * ------------------------------------------------------------------------ */
+
+/** Container padrão de página. */
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 82rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 48rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/**
+ * Headline em estilo cartaz: display larga, caixa alta, entrelinha fechada.
+ *
+ * A entrelinha e as folgas de máscara NÃO são estética: são restrição de
+ * acento, medidas no arquivo da fonte de display. A conta e os números estão
+ * documentados em `theme.metrics` (app/theme.ts) — é lá que se mexe, e só
+ * depois de remedir se a família mudar.
+ */
+@utility headline {
+  font-family: var(--font-display);
+  /* Peso único (manual 04.1): a hierarquia vem do tamanho e da cor. Enquanto
+     a Gendy não chega, a Archivo expandida faz o papel em 800. */
+  font-weight: 800;
+  font-stretch: 125%;
+  font-synthesis: none;
+  text-transform: uppercase;
+  letter-spacing: var(--cv-headline-tracking, -0.01em);
+  text-wrap: balance;
+}
+
+/**
+ * A entrelinha mora aqui, e não dentro do `@utility headline`, por causa da
+ * especificidade: as utilities de tamanho do Tailwind (`text-4xl`, `text-6xl`…)
+ * trazem `line-height` embutido e, empatadas em especificidade, venceriam pela
+ * ordem da folha — só os tamanhos arbitrários (`text-[clamp(...)]`) escapariam.
+ * Repetir a classe dobra a especificidade e garante a folga de acento com
+ * qualquer `text-*`.
+ */
+@layer utilities {
+  .headline.headline {
+    line-height: var(--cv-headline-leading, 1.04);
+  }
+}
+
+/**
+ * Máscara de uma linha de headline animada: o reveal desliza a linha de baixo
+ * para cima e esta caixa esconde o resto do percurso.
+ *
+ * Os paddings são espaço para a tinta que escapa da caixa de linha — acento em
+ * cima (Á/É/Í/Ã/Ô), cedilha embaixo (Ç). As margens negativas de mesmo valor
+ * devolvem o espaço ao fluxo, então o ritmo vertical das seções não muda.
+ */
+@utility headline-mask {
+  display: block;
+  overflow: hidden;
+  padding-top: var(--cv-headline-mask-pad-top, 0.1em);
+  margin-top: calc(-1 * var(--cv-headline-mask-pad-top, 0.1em));
+  padding-bottom: var(--cv-headline-mask-pad-bottom, 0.08em);
+  margin-bottom: calc(-1 * var(--cv-headline-mask-pad-bottom, 0.08em));
+}
+
+/**
+ * Título menor: card de etapa, item de timeline, pilar, menu do celular,
+ * seção do regulamento. Archivo ExtraBold em caixa alta — o "Rótulo" da
+ * hierarquia do manual (04.2), um degrau acima em tamanho.
+ */
+@utility title-sans {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+/** Rótulo pequeno: eyebrows, labels de card, rodapé. */
+@utility label-condensed {
+  font-family: var(--font-condensed);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: var(--cv-label-tracking, 0.16em);
+}
+
+/** Número grande de cartaz (big-number block, cards de prova). */
+@utility poster-number {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-synthesis: none;
+  line-height: 0.85;
+  letter-spacing: var(--cv-headline-tracking, -0.01em);
+  font-variant-numeric: tabular-nums;
+}
+
+/** Ruído sutil: textura de cartaz impresso sobre a chapa escura. */
+@utility grain {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/**
+ * Pontos que acendem quando a linha passa (`drawLine` com `points`).
+ *
+ * Só vale com `data-line-armed`, que o GSAP põe no trigger quando a animação
+ * existe: sem JS ou com movimento reduzido, tudo fica aceso. Apagado, o item
+ * fica translúcido e o marcador perde a cor; aceso, o marcador enche de amarelo
+ * com um pulso curto — é o "chegou aqui" do percurso.
+ */
+[data-line-armed] [data-point] {
+  transition: opacity 0.5s var(--ease-out-expo);
+}
+
+[data-line-armed] [data-point]:not([data-lit]) {
+  opacity: 0.35;
+}
+
+[data-line-armed] [data-point-dot] {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+[data-line-armed] [data-point]:not([data-lit]) [data-point-dot] {
+  border-color: var(--color-line-strong);
+  background-color: var(--color-surface);
+}
+
+[data-line-armed] [data-point][data-lit] [data-point-dot] {
+  animation: point-light 0.5s var(--ease-out-expo);
+}
+
+@keyframes point-light {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 60%, transparent);
+  }
+  40% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-line-armed] [data-point-dot] {
+    animation: none;
+  }
+}
+
+/**
+ * Estado inicial de elementos animados por GSAP.
+ * O GSAP roda em useLayoutEffect (antes do paint), então reescreve esse estado
+ * sem flash. Se o JS falhar ou o usuário pedir menos movimento, o conteúdo
+ * permanece visível — nunca escondemos conteúdo só por CSS.
+ */
+@utility will-animate {
+  will-change: transform, opacity;
+}
+
+/**
+ * Sol girando: o grafismo do manual (05.1) — "a geometria dos raios gera
+ * padrões, texturas, composições dinâmicas e animações". Rotação lenta,
+ * contínua e só em transform. Some com movimento reduzido.
+ */
+@keyframes sun-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@utility sun-spin {
+  animation: sun-spin 60s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
