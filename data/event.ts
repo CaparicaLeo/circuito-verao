@@ -189,8 +189,14 @@ export const etapaDateShort = (etapa: Etapa) =>
  * URL do site
  * ------------------------------------------------------------------------- */
 
-/** PENDÊNCIA 7: domínio ainda não definido. Segue o padrão do km1. */
-const fallbackSiteUrl = "https://circuitoverao.thomeesantos.com.br";
+/**
+ * PENDÊNCIA 7: domínio ainda não definido. Enquanto `NEXT_PUBLIC_SITE_URL`
+ * não for configurada, vale o domínio de produção que a própria Vercel expõe
+ * (`NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL`, hoje circuito-verao.vercel.app).
+ * Antes, o fallback era um subdomínio que não existe no DNS: canonical,
+ * sitemap e a miniatura do WhatsApp apontavam para o nada.
+ */
+const fallbackSiteUrl = "https://circuito-verao.vercel.app";
 
 /**
  * Normaliza `NEXT_PUBLIC_SITE_URL`: vazia vale como ausente, host sem
@@ -203,7 +209,9 @@ function resolveSiteUrl(raw: string | undefined) {
   return withProtocol.replace(/\/+$/, "");
 }
 
-export const siteUrl = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
+export const siteUrl = resolveSiteUrl(
+  process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL,
+);
 
 export const seoTitle = "Circuito Verão 2027 · Corridas no Litoral do Paraná";
 

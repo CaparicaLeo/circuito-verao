@@ -54,6 +54,6 @@ Variáveis de ambiente: ver `.env.example`.
 4. Local de largada e horário.
 5. Preço e lotes.
 6. Regulamento.
-7. Domínio de produção.
+7. Domínio de produção (hoje: circuito-verao.vercel.app).
 8. Licença da foto de Praia de Leste (tem marca d'água de terceiro).
 9. Arte oficial de compartilhamento (a atual foi montada a partir do hero).
