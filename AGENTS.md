@@ -14,7 +14,9 @@ Site do circuito da Thome & Santos (assim, sem acento) no litoral do Paraná.
 A edição 2027 tem **uma etapa**: 01 Caiobá (Matinhos), domingo 24/01/2027,
 largadas a partir das 06:30, 5 km (corrida e caminhada) e 10 km, dentro do
 Verão Maior. Inscrições no Ticket Sports; não há lista de espera. As outras
-cidades só aparecem na faixa amarela do hero, a pedido da organização.
+cidades aparecem na faixa amarela do hero e na página /2028 (quatro etapas
+em 2028, slides 16 a 18 da apresentação; ordem das cidades a definir, então
+data nenhuma é atribuída a cidade).
 O motor veio da Corrida Verde; daqui em diante os projetos evoluem separados.
 
 Fontes do conteúdo, em `../design-circuito-verao/`: o Manual de Marca 2027

@@ -594,6 +594,7 @@ export const mainNav: NavItem[] = [
   { label: "O fim de semana", href: "#fim-de-semana" },
   { label: "Verão Maior", href: "#verao-maior" },
   { label: "Dúvidas", href: "#faq" },
+  { label: "2028", href: "/2028" },
   { label: "Marcas", href: "/marcas" },
   { label: "Regulamento", href: "/regulamento" },
   { label: "Contato", href: "/contato" },

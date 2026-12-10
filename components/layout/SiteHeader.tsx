@@ -75,8 +75,8 @@ export function SiteHeader() {
           )}
         </Link>
 
-        {/* Menu horizontal a partir do lg; abaixo, o botão "Menu". */}
-        <nav aria-label="Navegação principal" className="hidden lg:block">
+        {/* Menu horizontal a partir do xl (oito itens não cabem em 1024px); abaixo, o botão "Menu". */}
+        <nav aria-label="Navegação principal" className="hidden xl:block">
           <ul className="flex items-center gap-6">
             {mainNav.map((item) => (
               <li key={item.href}>
@@ -106,7 +106,7 @@ export function SiteHeader() {
             onClick={() => setIsMenuOpen((open) => !open)}
             aria-expanded={isMenuOpen}
             aria-controls="menu-mobile"
-            className="label-condensed min-h-11 cursor-pointer rounded-control border border-line-strong px-5 py-2.5 text-[0.7rem] lg:hidden"
+            className="label-condensed min-h-11 cursor-pointer rounded-control border border-line-strong px-5 py-2.5 text-[0.7rem] xl:hidden"
           >
             {isMenuOpen ? "Fechar" : "Menu"}
           </button>
@@ -116,7 +116,7 @@ export function SiteHeader() {
       <div
         id="menu-mobile"
         hidden={!isMenuOpen}
-        className="border-t border-line bg-surface lg:hidden"
+        className="border-t border-line bg-surface xl:hidden"
       >
         <nav aria-label="Navegação principal (mobile)" className="container-page py-6">
           <ul className="flex flex-col gap-1">

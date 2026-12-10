@@ -26,6 +26,7 @@ npx tsc --noEmit && npm run lint && npm run build
 | --- | --- |
 | `/` | Home do circuito |
 | `/etapas/[slug]` | A etapa de Caiobá (gerada de `data/event.ts`) |
+| `/2028` | Temporada 2028 da apresentação: metas, sedes e calendário (`data/temporada2028.ts`) |
 | `/marcas` | Apresentação comercial em página + contato (→ CRM, oportunidades) |
 | `/contato` | Formulário de contato (→ CRM, oportunidades, `circuito-verao:contato`) |
 | `/regulamento` | Regulamento lido do Google Docs, como na Meia de Curitiba (ISR de 5 min, PDF) |
