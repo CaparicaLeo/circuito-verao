@@ -92,6 +92,15 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          {/* Atalho para /2028 abaixo do xl: lá o menu horizontal some no botão
+              "Menu", e a próxima temporada não pode ficar escondida. */}
+          <Link
+            href="/2028"
+            aria-current={pathname === "/2028" ? "page" : undefined}
+            className="label-condensed inline-flex min-h-11 items-center rounded-control border border-accent px-4 text-[0.7rem] text-accent-ink transition-colors hover:bg-accent hover:text-night xl:hidden"
+          >
+            2028
+          </Link>
           <CTAButton
             href={registrationCta.href}
             size="md"
