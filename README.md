@@ -1,8 +1,9 @@
 # Circuito Verão 2027
 
-Site do **Circuito Verão**, da **Thomé & Santos — Eventos Esportivos**: três
-corridas de rua de 5 e 10 km no litoral do Paraná (Guaratuba, Caiobá e Praia
-de Leste), em janeiro de 2027, dentro do Verão Maior Paraná.
+Site do **Circuito Verão**, da **Thome & Santos — Eventos Esportivos**: a
+edição 2027 é uma etapa, em Caiobá (Matinhos, PR), no domingo 24 de janeiro
+de 2027, com provas de 5 km (corrida e caminhada) e 10 km, dentro do Verão
+Maior Paraná. Inscrições no Ticket Sports.
 
 Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4 e GSAP.
 
@@ -24,10 +25,10 @@ npx tsc --noEmit && npm run lint && npm run build
 | Rota | O que é |
 | --- | --- |
 | `/` | Home do circuito |
-| `/etapas/[slug]` | Guaratuba, Caiobá, Praia de Leste (geradas de `data/event.ts`) |
-| `/marcas` | Deck comercial em página + contato (→ CRM, oportunidades) |
-| `/lista-de-espera` | Lista de espera (`?etapa=slug` pré-marca a etapa) |
-| `/regulamento` | Regulamento vivo do Google Docs (vazio até publicar) |
+| `/etapas/[slug]` | A etapa de Caiobá (gerada de `data/event.ts`) |
+| `/marcas` | Apresentação comercial em página + contato (→ CRM, oportunidades) |
+| `/contato` | Formulário de contato (→ CRM, oportunidades, `circuito-verao:contato`) |
+| `/regulamento` | Regulamento lido do Google Docs, como na Meia de Curitiba (ISR de 5 min, PDF) |
 | `/politica-de-privacidade` | LGPD |
 
 ## Estrutura

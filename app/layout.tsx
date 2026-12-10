@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     "5 km",
     "10 km",
     "Verão Maior Paraná",
-    "Thomé & Santos",
+    "Thome & Santos",
     "corrida 2027",
   ],
   openGraph: {

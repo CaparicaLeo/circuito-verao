@@ -98,7 +98,7 @@ export function SiteHeader() {
             animateIn={false}
             className="hidden sm:inline-flex"
           >
-            Lista de espera
+            {registrationCta.label}
           </CTAButton>
 
           <button

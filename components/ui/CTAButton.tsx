@@ -35,7 +35,7 @@ const sizeClasses: Record<Size, string> = {
 
 /**
  * Corpo do botão, compartilhado com quem precisa de um `<button>` de verdade
- * (o envio do formulário da lista de espera) em vez de um link.
+ * (o envio de um formulário) em vez de um link.
  *
  * Canto `control` em todo botão do site (ver `radiusControl` em
  * app/theme.ts). O mesmo raio vai no halo do `primary` e no link, senão o

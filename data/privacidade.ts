@@ -3,10 +3,11 @@
  *
  * Base: a política da Meia de Curitiba (PDF da organização, 18/11/2026),
  * ajustada ao que este site faz, conferido no código:
- * - um formulário, a lista de espera (components/blocks/WaitlistForm.tsx),
- *   que grava no CRM e manda uma cópia opcional à automação (n8n);
- * - a primeira origem e a data do primeiro acesso ficam no localStorage
- *   (cverao27_primeira_origem, cverao27_criado_em) para atribuir o cadastro;
+ * - o formulário de contato (components/blocks/ContactForm.tsx), que grava
+ *   uma oportunidade no CRM;
+ * - a inscrição é feita no Ticket Sports; os `utm_*` da visita ficam na
+ *   sessão do navegador (cverao27-utms) e vão junto no link de inscrição
+ *   (components/analytics/UtmForwarder.tsx);
  * - medição com Vercel Analytics (sem cookie) e, SÓ COM ACEITE no aviso de
  *   cookies, Google Analytics, Microsoft Clarity e Pixel da Meta;
  * - formulário comercial em /marcas (oportunidades no CRM).
@@ -30,10 +31,10 @@ export const privacyPolicy = {
     eyebrow: "LGPD",
     title: "Política de privacidade",
     description:
-      "Como a Thomé & Santos coleta, usa, guarda e protege os dados de quem visita o site do Circuito Verão ou entra na lista de espera.",
+      "Como a Thome & Santos coleta, usa, guarda e protege os dados de quem visita o site do Circuito Verão ou fala com a organização.",
   },
-  lastUpdated: "18 de novembro de 2026",
-  lead: "Esta política explica como a Thomé & Santos Eventos Esportivos coleta, usa, guarda e protege os dados pessoais de quem visita o site do Circuito Verão, entra na lista de espera ou se inscreve em uma etapa, de acordo com a Lei Geral de Proteção de Dados (Lei 13.709/2018, LGPD).",
+  lastUpdated: "10 de dezembro de 2026",
+  lead: "Esta política explica como a Thome & Santos Eventos Esportivos coleta, usa, guarda e protege os dados pessoais de quem visita o site do Circuito Verão, fala com a organização pelo formulário de contato ou se inscreve na prova, de acordo com a Lei Geral de Proteção de Dados (Lei 13.709/2018, LGPD).",
   sections: [
     {
       id: "responsavel",
@@ -42,7 +43,7 @@ export const privacyPolicy = {
         {
           type: "address",
           lines: [
-            "THOME SANTOS LTDA (Thomé & Santos Eventos Esportivos)",
+            "THOME SANTOS LTDA (Thome & Santos Eventos Esportivos)",
             "CNPJ 07.472.793/0001-90",
             "Rua Imaculada Conceição, 785, Prado Velho, Curitiba, PR, CEP 80215-182",
             `Contato para privacidade: ${privacyEmail}`,
@@ -58,15 +59,15 @@ export const privacyPolicy = {
         {
           type: "list",
           items: [
-            "Lista de espera: nome, e-mail, WhatsApp, cidade, a distância que pretende correr e as suas escolhas sobre receber o aviso de abertura e ofertas de parceiros.",
-            "Inscrição na prova: quando as inscrições abrirem, elas são feitas em plataforma de inscrição parceira, que coleta os dados necessários (nome, documento, data de nascimento, contato, endereço, modalidade, tamanho de camiseta e respostas do questionário) e os compartilha conosco para a organização do evento.",
+            "Formulário de contato: nome, e-mail, WhatsApp (se você informar), o assunto e a mensagem.",
+            "Inscrição na prova: é feita no Ticket Sports, plataforma de inscrição parceira, que coleta os dados necessários (nome, documento, data de nascimento, contato, endereço, modalidade, tamanho de camiseta e respostas do questionário) e os compartilha conosco para a organização do evento.",
           ],
         },
         { type: "h", text: "Dados coletados automaticamente" },
         {
           type: "list",
           items: [
-            "Junto com o cadastro na lista de espera: os parâmetros de campanha da visita (utm), a origem da primeira visita, o site de onde você veio, o tipo de aparelho (celular ou computador) e a data do cadastro. A origem e a data da primeira visita ficam guardadas no seu navegador (armazenamento local) até o envio.",
+            "Parâmetros de campanha da visita (utm), quando você chega por um anúncio ou link de divulgação: ficam guardados na sessão do seu navegador e vão junto no link de inscrição do Ticket Sports, para sabermos qual campanha trouxe a inscrição. Eles identificam a campanha, não você.",
             "Medição sem identificação (Vercel Analytics): página visitada, de onde o acesso veio, país e cidade aproximados, tipo de aparelho e navegador. Não usa cookies e não guarda o seu endereço IP.",
           ],
         },
@@ -79,10 +80,9 @@ export const privacyPolicy = {
         {
           type: "list",
           items: [
-            "Avisar você por e-mail e WhatsApp quando as inscrições abrirem e mandar novidades da Circuito Verão e de outras provas da Thomé & Santos.",
-            "Enviar ofertas de parceiros da prova, só se você marcar essa opção.",
+            "Responder ao seu contato.",
             "Organizar a prova: inscrição, retirada de kit, cronometragem, resultados, comunicação sobre o evento e atendimento.",
-            "Saber quais campanhas trazem cadastros e quantas pessoas visitam o site, para melhorar os dois.",
+            "Saber quais campanhas trazem inscrições e quantas pessoas visitam o site, para melhorar os dois.",
             "Cumprir obrigações legais e regulatórias e nos defender em processos.",
           ],
         },
@@ -95,7 +95,8 @@ export const privacyPolicy = {
         {
           type: "list",
           items: [
-            "Consentimento: aviso de abertura, novidades e ofertas de parceiros, pedidos nas caixas de seleção da lista de espera.",
+            "Consentimento: cookies de medição e de publicidade, pedidos no aviso de cookies.",
+            "Procedimentos preliminares a pedido do titular e legítimo interesse: responder à mensagem que você mandou pelo formulário de contato.",
             "Execução de contrato: dados da inscrição e da participação na prova.",
             "Legítimo interesse: medição sem identificação, atribuição de campanhas, segurança do site e prevenção de fraudes, sempre respeitando seus direitos.",
             "Cumprimento de obrigação legal: guarda de registros exigida por lei.",
@@ -111,8 +112,8 @@ export const privacyPolicy = {
         {
           type: "list",
           items: [
-            "A plataforma de inscrição e pagamento da prova, quando as inscrições abrirem.",
-            "Empresas de tecnologia que nos ajudam a operar: hospedagem do site (Vercel), hospedagem do nosso sistema de gestão de contatos (Hostinger), automação e planilhas (n8n e Google), envio de e-mails (Brevo) e WhatsApp.",
+            "O Ticket Sports, plataforma de inscrição e pagamento da prova.",
+            "Empresas de tecnologia que nos ajudam a operar: hospedagem do site (Vercel), hospedagem do nosso sistema de gestão de contatos (Hostinger), envio de e-mails (Brevo) e WhatsApp.",
             "Patrocinadores e parceiros oficiais, somente quando você autorizar expressamente.",
             "Autoridades públicas, quando a lei exigir.",
           ],
@@ -130,9 +131,9 @@ export const privacyPolicy = {
         {
           type: "list",
           items: [
-            "Lista de espera: até 24 meses depois do cadastro, ou até você pedir a exclusão ou retirar o consentimento.",
+            "Mensagens do formulário de contato: até 24 meses depois do envio, ou até você pedir a exclusão.",
             "Dados de inscrição: pelo prazo necessário para a prova e pelos prazos legais de guarda.",
-            "Origem da primeira visita, no seu navegador: até você limpar os dados do site.",
+            "Parâmetros de campanha, no seu navegador: até você fechar a aba (ficam só na sessão).",
             "Medição sem identificação: o código temporário de cada acesso é descartado em 24 horas; ficam apenas os números somados.",
           ],
         },
@@ -144,7 +145,7 @@ export const privacyPolicy = {
       blocks: [
         {
           type: "p",
-          text: "Os cookies essenciais guardam só a sua escolha no aviso de cookies. Os de medição (Google Analytics e Microsoft Clarity) e os de publicidade (Pixel da Meta) só são ativados se você aceitar no aviso, e você pode mudar a escolha a qualquer momento. Além disso, o navegador guarda a origem e a data da primeira visita, descritas no item 2, usadas apenas para atribuir o cadastro da lista de espera. Você pode apagar tudo limpando os dados do site nas configurações do navegador.",
+          text: "Os cookies essenciais guardam só a sua escolha no aviso de cookies. Os de medição (Google Analytics e Microsoft Clarity) e os de publicidade (Pixel da Meta) só são ativados se você aceitar no aviso, e você pode mudar a escolha a qualquer momento. Além disso, a sessão do navegador guarda os parâmetros de campanha descritos no item 2, usados apenas para atribuir a inscrição. Você pode apagar tudo limpando os dados do site nas configurações do navegador.",
         },
       ],
     },
@@ -161,7 +162,7 @@ export const privacyPolicy = {
             "Pedir anonimização, bloqueio ou exclusão de dados desnecessários.",
             "Pedir a portabilidade dos dados.",
             "Saber com quem compartilhamos seus dados.",
-            "Retirar o consentimento e pedir a exclusão dos dados tratados com base nele, inclusive sair da lista de espera.",
+            "Retirar o consentimento e pedir a exclusão dos dados tratados com base nele.",
             "Se opor a tratamentos feitos com base no legítimo interesse.",
           ],
         },

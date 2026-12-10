@@ -10,13 +10,17 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Circuito Verão 2027 — regras do projeto
 
-Site do circuito da Thomé & Santos no litoral do Paraná: **três etapas
-independentes** (01 Guaratuba, 02 Caiobá/Matinhos, 03 Praia de Leste/Pontal
-do Paraná), provas de 5 e 10 km, janeiro de 2027, dentro do Verão Maior.
+Site do circuito da Thome & Santos (assim, sem acento) no litoral do Paraná.
+A edição 2027 tem **uma etapa**: 01 Caiobá (Matinhos), domingo 24/01/2027,
+largadas a partir das 06:30, 5 km (corrida e caminhada) e 10 km, dentro do
+Verão Maior. Inscrições no Ticket Sports; não há lista de espera. As outras
+cidades só aparecem na faixa amarela do hero, a pedido da organização.
 O motor veio da Corrida Verde; daqui em diante os projetos evoluem separados.
 
 Fontes do conteúdo, em `../design-circuito-verao/`: o Manual de Marca 2027
-(Davis von Randow), o deck comercial e o save the date.
+(Davis von Randow), o deck comercial e o save the date. A fonte que vale para
+2027 é a apresentação "CIRCUITO VERÃO CAIOBA+thome" (dez/2026) e o regulamento
+no Google Docs (ver `regulamento` em `data/event.ts`).
 
 ## Idioma e estilo
 
@@ -34,15 +38,16 @@ Fontes do conteúdo, em `../design-circuito-verao/`: o Manual de Marca 2027
 | Cor, métrica de cartaz | `app/theme.ts` |
 | Família tipográfica (Gendy) | `app/fonts.ts` (e **remeça** `theme.metrics`) |
 | Ordem das seções | `app/(site)/page.tsx`, `app/(site)/etapas/[slug]/page.tsx` |
-| Lista de espera | `data/event.ts` → `waitlist`; envio em `app/api/lista-de-espera/route.ts` |
+| Contato | `data/event.ts` → `contact`; envio em `app/api/oportunidades/route.ts` (CRM) |
+| Regulamento | `data/event.ts` → `regulamento` (Google Docs); leitura em `lib/regulamento.ts` |
 | Medição / cookies | `components/analytics/`, `lib/consent.ts`, envs `NEXT_PUBLIC_*` |
 
 ## Regras que não se quebram
 
 1. **Honestidade de dado.** O que a organização não confirmou fica `null` e cai
-   no estado vazio ("data a definir", "local a confirmar"). Em especial: as
-   datas do deck (10, 17 e 24/01) **não** são atribuídas a cidade nenhuma até a
-   organização dizer qual é qual. Pendências no topo de `data/event.ts`.
+   no estado vazio ("data a definir", "local a confirmar"). Hoje faltam o
+   endereço da arena e a entrega de kits (o regulamento diz "a definir").
+   Pendências no topo de `data/event.ts`.
 2. **Nenhum hex de marca fora de `app/theme.ts`** (custom properties `--cv-*`).
    Exceção: SVGs/PNGs da marca em `public/images/` e `app/icon.svg`.
 3. **Regras do manual:** roxo domina (60/30/10); **nunca amarelo sobre claro
@@ -55,8 +60,8 @@ Fontes do conteúdo, em `../design-circuito-verao/`: o Manual de Marca 2027
    no mesmo tom leem como uma — alterne.
 6. **Um `data-*` de reveal por dono** (ex.: `data-stat`, `data-card`).
 7. **Grade sem célula pendurada:** `IconGridBlock` é 3 colunas — 6 itens.
-8. **CTA de inscrição:** etapa sem `registrationUrl` leva à lista de espera com
-   `?etapa=<slug>` (pré-marca a etapa); com link, vira "Inscreva-se".
+8. **CTA de inscrição:** vai para o Ticket Sports (`registrationCta` e
+   `registrationUrl` da etapa). Etapa sem link de venda leva ao /contato.
 
 ## Antes de entregar
 

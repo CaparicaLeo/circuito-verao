@@ -1,151 +1,120 @@
-import type {
-  RegulamentoChapter,
-  RegulamentoDocument,
-  RegulamentoItem,
-} from "@/data/types";
-import { regulamentoExportUrl } from "@/data/event";
+import { regulamento } from "@/data/event";
 
 /**
- * Parser + fetch do regulamento oficial.
- *
- * Este módulo é a ponte entre o Google Docs e a página /regulamento. A decisão
- * de projeto (registrada em data/event.ts) é: o site NÃO possui uma cópia do
- * texto — a cada visita ele busca o documento e renderiza o que ele disser
- * naquele momento. Quem edita é a Thomé & Santos, uma vez; o site acompanha.
- *
- * As duas funções são separadas de propósito: `parseRegulamento` é pura e
- * testável; `fetchRegulamentoText` é o único lugar que toca a rede, e todo o
- * tratamento de falha (quarentena do Google, timeout, HTML no lugar de texto)
- * devolve null — nunca uma exceção na página.
+ * Leitura do regulamento oficial — o mesmo esquema da Meia de Curitiba
+ * (meia-maratona-curitiba/lib/regulamento.ts). O site não guarda cópia do
+ * texto: a página busca o Google Doc e renderiza o que ele disser. Quem edita
+ * é a Thome & Santos, uma vez; o site acompanha.
  */
 
-/** Cabeçalho de capítulo: número, espaço, então o título em caixa alta. */
-const chapterHeader = /^(\d{1,2})\s+([A-ZÀ-ÖØ-Þ0-9/&' .+,-]+)$/;
+export type RegulamentoBlock =
+  | { type: "clause"; number: string; text: string }
+  | { type: "bullets"; items: string[] }
+  | { type: "paragraph"; text: string };
 
-/** Item numerado do documento ("5.1", "8.10", ...) seguido do texto. */
-const itemNumber = /^(\d+\.\d+)[.\s]*(.*)$/;
+export type RegulamentoSection = {
+  id: string;
+  number: string;
+  title: string;
+  blocks: RegulamentoBlock[];
+};
 
-/** Assinatura de data ao final do documento ("Curitiba, 06 de abril de 2026."). */
-const issuedAtPattern = /^[\p{L}\s]+,\s+\d{1,2}\s+de\s+\p{L}+\s+de\s+\d{4}\.?$/u;
+export type Regulamento = {
+  title: string;
+  /** Texto antes da primeira seção numerada, se houver. */
+  intro: RegulamentoBlock[];
+  sections: RegulamentoSection[];
+  /** Fecho com local e data ("Matinhos, 07 de dezembro de 2026."). */
+  closing: string | null;
+  fetchedAt: Date;
+};
+
+const SECTION = /^(\d+)\.\s+(.+)$/;
+const CLAUSE = /^(\d+(?:\.\d+)+)\.?\s+(.*)$/;
+const BULLET = /^[*•●-]\s+(.*)$/;
+/**
+ * Fecho do documento: cidade, vírgula e data por extenso. Na Meia a regra era
+ * "começa com Curitiba"; aqui a cidade é Matinhos, e amanhã pode ser outra —
+ * por isso casa qualquer nome de cidade seguido da data.
+ */
+const CLOSING = /^[\p{L}\s]+,\s+\d{1,2}\s+de\s+\p{L}+\s+de\s+\d{4}\.?$/u;
 
 /**
- * Transforma o export em texto plano do Google Docs na árvore de capítulos.
+ * Lê o texto exportado do Google Doc e devolve a estrutura do regulamento.
  *
- * Estratégia de leitura linha a linha:
- *  - cabeçalho de capítulo abre um capítulo novo;
- *  - linha numerada (`N.N …`) abre um item novo;
- *  - qualquer outra linha é continuação do item corrente — é assim que os
- *    sub-itens do 1.1, as listas de kit/valor e a tabela FEMININA/MASCULINA do
- *    capítulo 10 entram no bloco certo sem perder a disposição original (os
- *    espaços múltiplos sobrevivem ao `trim`, que só corta as pontas).
- *
- * Verdade legal, não estética: os espaços internos são preservados de propósito
- * porque são informação de coluna no original — o render usa `whitespace-pre-wrap`.
+ * A estrutura sai da numeração do próprio documento: "1. DO EVENTO" abre
+ * seção, "1.1." / "6.4.1." são cláusulas, "* " é item de lista, o resto é
+ * parágrafo. Uma linha só vira seção quando o título está em caixa alta, para
+ * "1. qualquer frase" no meio do texto não quebrar a página.
  */
-export function parseRegulamento(text: string): RegulamentoDocument | null {
+export function parseRegulamento(text: string): Omit<Regulamento, "fetchedAt"> {
   const lines = text
-    .replace(/\r\n/g, "\n")
-    .split("\n")
-    .map((line) => line.trim())
-    .filter((line) => line.length > 0);
+    .replace(/^﻿/, "")
+    .split(/\r?\n/)
+    .map((line) => line.replace(/\s+/g, " ").trim())
+    .filter(Boolean);
 
-  if (lines.length < 2) return null;
+  const title = lines.shift() ?? "Regulamento";
+  const intro: RegulamentoBlock[] = [];
+  const sections: RegulamentoSection[] = [];
+  let closing: string | null = null;
 
-  const title = lines[0];
-  // O Google, quando bloqueia, devolve uma página de aviso em vez do texto.
-  // Sem o título de regulamento no topo, o que chegou não é o documento.
-  if (!/REGULAMENTO/i.test(title)) return null;
+  const push = (block: RegulamentoBlock) => {
+    const target = sections.at(-1)?.blocks ?? intro;
+    const last = target.at(-1);
+    if (block.type === "bullets" && last?.type === "bullets") {
+      last.items.push(...block.items);
+      return;
+    }
+    target.push(block);
+  };
 
-  const chapters: RegulamentoChapter[] = [];
-  let currentChapter: RegulamentoChapter | null = null;
-  let currentItem: RegulamentoItem | null = null;
-  let issuedAt: string | null = null;
-
-  for (const line of lines.slice(1)) {
-    if (issuedAtPattern.test(line)) {
-      issuedAt = line;
+  for (const line of lines) {
+    const section = SECTION.exec(line);
+    if (section && section[2] === section[2].toLocaleUpperCase("pt-BR")) {
+      sections.push({
+        id: `secao-${section[1]}`,
+        number: section[1],
+        title: section[2].replace(/\.$/, ""),
+        blocks: [],
+      });
       continue;
     }
 
-    const header = chapterHeader.exec(line);
-    if (header) {
-      currentChapter = { number: header[1], title: header[2], items: [] };
-      chapters.push(currentChapter);
-      currentItem = null;
+    const clause = CLAUSE.exec(line);
+    if (clause) {
+      push({ type: "clause", number: clause[1], text: clause[2] });
       continue;
     }
 
-    // Nenhuma linha é de capítulo antes do "1 DO EVENTO"; segurança extra.
-    if (!currentChapter) continue;
-
-    const item = itemNumber.exec(line);
-    if (item) {
-      currentItem = {
-        number: item[1],
-        lines: item[2] ? [item[2]] : [],
-      };
-      currentChapter.items.push(currentItem);
+    const bullet = BULLET.exec(line);
+    if (bullet) {
+      push({ type: "bullets", items: [bullet[1]] });
       continue;
     }
 
-    // Continuação: anexa ao item corrente (criando um bloco solto se ainda
-    // não havia — caso das listas de premiação do cap. 9, que vêm sem número).
-    if (!currentItem) {
-      currentItem = { number: "", lines: [] };
-      currentChapter.items.push(currentItem);
+    if (CLOSING.test(line)) {
+      closing = line;
+      continue;
     }
-    currentItem.lines.push(line);
+
+    push({ type: "paragraph", text: line });
   }
 
-  if (chapters.length === 0) return null;
-
-  return { title, issuedAt, chapters };
+  return { title, intro, sections, closing };
 }
 
-/**
- * Busca o documento atual no Google Docs.
- *
- * `cache: "no-store"` e a rota `force-dynamic` garantem o comportamento
- * combinado com a Thomé & Santos: a página reflete o estado atual do
- * documento a cada visita, sem cópia intermediária que possa envelhecer.
- * O timeout existe porque um serviço externo lento não pode segurar a página.
- */
-export async function fetchRegulamentoText(): Promise<string | null> {
-  // Sem documento publicado, não há o que buscar (PENDÊNCIA 6 de data/event.ts).
-  // Sair antes do try evita uma chamada à rede com URL nula e, mais importante,
-  // faz a página cair no estado vazio de forma explícita.
-  if (!regulamentoExportUrl) return null;
-
+/** Busca e interpreta o regulamento. `null` quando o Google não responde. */
+export async function getRegulamento(): Promise<Regulamento | null> {
   try {
-    const response = await fetch(regulamentoExportUrl, {
-      /* User-Agent de navegador: o endpoint de exportação usa o contexto do
-         documento (público), mas um fetch sem agente pode cair em filtragem. */
-      headers: {
-        "user-agent":
-          "Mozilla/5.0 (compatible; Corrida-Verde-Thome-Santos/1.0)",
-      },
-      cache: "no-store",
-      signal: AbortSignal.timeout(15_000),
+    const response = await fetch(regulamento.textUrl, {
+      next: { revalidate: regulamento.revalidateSeconds },
     });
-
     if (!response.ok) return null;
-
-    const body = await response.text();
-    if (!body.trim()) return null;
-
-    // Quarentena/aviso do Google chega como HTML, nunca como o texto do doc.
-    if (/<\??(xml|!DOCTYPE|html)/i.test(body)) return null;
-
-    return body;
+    const parsed = parseRegulamento(await response.text());
+    if (parsed.sections.length === 0) return null;
+    return { ...parsed, fetchedAt: new Date() };
   } catch {
-    // Timeout, rede fora, DNS — qualquer falha vira estado vazio na página.
     return null;
   }
-}
-
-/** Busca + parse em uma chamada: o que a página /regulamento consome. */
-export async function getRegulamento(): Promise<RegulamentoDocument | null> {
-  const text = await fetchRegulamentoText();
-  if (!text) return null;
-  return parseRegulamento(text);
 }

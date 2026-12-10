@@ -23,20 +23,19 @@ import { formatEventDate, formatEventDateShort } from "@/lib/format";
  *      As outras cidades e as quatro etapas da apresentação são de 2028 e não
  *      entram no site;
  *   2. Manual de Marca 2027 (Davis von Randow) — nome, voz, pilares;
- *   3. Percurso dos 5 km no Strava (rota 3565851729344728950, "5KM CIRCUITO
- *      VERÃO - CAIOBÁ").
+ *   3. Ticket Sports, evento 89257 ("CIRCUITO VERÃO - CAIOBÁ"): a venda e a
+ *      largada às 06:30, que é o horário cadastrado na ticketeria;
+ *   4. Percursos no Strava: 5 km (rota 3565851729344728950) e 10 km (rota
+ *      3565870666570170188).
  *
- * PENDÊNCIAS (o que a Thomé & Santos ainda não confirmou — fica null e o
+ * PENDÊNCIAS (o que a Thome & Santos ainda não confirmou — fica null e o
  * componente cai no estado vazio; NADA de palpite):
  *   1. Webfont da Gendy (ver app/fonts.ts).
- *   2. Link de inscrição (ticketeria). Até lá, todo CTA leva à lista de espera.
- *   3. Local de largada/arena e horário. A data (24/01/2027) está confirmada;
- *      o horário não, por isso `date` guarda só o dia.
- *   4. Percurso dos 10 km.
- *   5. Preço e lotes.
- *   6. Regulamento (Google Docs) — mesmo mecanismo da Corrida Verde.
- *   7. Domínio de produção (ver `fallbackSiteUrl`).
- *   8. Imagem de compartilhamento: a atual foi montada aqui (foto do hero +
+ *   2. Local de largada e chegada (arena).
+ *   3. Preço e lotes, que ficam no Ticket Sports.
+ *   4. Regulamento (Google Docs) — mesmo mecanismo da Corrida Verde.
+ *   5. Domínio de produção (ver `fallbackSiteUrl`).
+ *   6. Imagem de compartilhamento: a atual foi montada aqui (foto do hero +
  *      assinatura); trocar pela arte oficial quando houver.
  * ========================================================================= */
 
@@ -51,8 +50,8 @@ export const event = {
   region: "Litoral do Paraná",
   state: "PR",
   organizer: {
-    name: "Thomé & Santos — Eventos Esportivos",
-    shortName: "Thomé & Santos",
+    name: "Thome & Santos — Eventos Esportivos",
+    shortName: "Thome & Santos",
     url: "https://www.thomeesantos.com.br",
     email: "contato@thomeesantos.com.br",
     instagram: "https://www.instagram.com/thomeesantos/",
@@ -108,8 +107,8 @@ export const event = {
  * entrar outra etapa, ela entra aqui e as páginas, o formulário e o JSON-LD
  * passam a mostrá-la sozinhos.
  *
- * `date` guarda só o dia ("2027-01-24"): o horário de largada não foi
- * confirmado (PENDÊNCIA 3), e um ISO com hora afirmaria uma que ninguém deu.
+ * Data e largada (06:30) como estão no Ticket Sports, que é onde a
+ * organização cadastrou a prova.
  */
 export const etapas: Etapa[] = [
   {
@@ -120,11 +119,11 @@ export const etapas: Etapa[] = [
     tagline: "Energia, movimento e experiências à beira-mar.",
     description:
       "Estrutura turística consolidada e a orla mais movimentada do litoral. Em Caiobá, a corrida se integra à convivência e ao entretenimento — é aqui que fica o palco do Verão Maior.",
-    date: "2027-01-24",
-    startTime: null,
+    date: "2027-01-24T06:30:00-03:00",
+    startTime: "06:30",
     venue: null,
     distances: ["5 km", "10 km"],
-    registrationUrl: null,
+    registrationUrl: "https://www.ticketsports.com.br/e/CIRCUITO-VER%C3%83O-CAIOB%C3%81-89257",
     media: {
       src: "/images/etapa-caioba.webp",
       alt: "Orla de Caiobá vista do alto, com o mar à esquerda e os prédios junto à praia",
@@ -175,65 +174,81 @@ export const siteUrl = resolveSiteUrl(
 export const seoTitle = "Circuito Verão 2027 · Corrida em Caiobá, 24 de janeiro";
 
 export const seoDescription =
-  "Circuito Verão 2027 em Caiobá, Matinhos (PR): corridas de rua de 5 e 10 km em 24 de janeiro de 2027, dentro do Verão Maior Paraná. Organização Thomé & Santos.";
+  "Circuito Verão 2027 em Caiobá, Matinhos (PR): corridas de rua de 5 e 10 km em 24 de janeiro de 2027, dentro do Verão Maior Paraná. Organização Thome & Santos.";
 
 /* ---------------------------------------------------------------------------
  * CTA de inscrição
  * ------------------------------------------------------------------------- */
 
+/** Link de venda: a página da prova no Ticket Sports. */
+export const registrationUrl = "https://www.ticketsports.com.br/e/CIRCUITO-VER%C3%83O-CAIOB%C3%81-89257";
+
 /**
- * Antes da venda, o botão recolhe o contato de quem quer o aviso. Quando a
- * venda abrir, a etapa ganha `registrationUrl` e o CTA dela vira
- * "Inscreva-se" (ver `etapaCta`).
+ * O botão de inscrição do site inteiro (hero, cabeçalho, fecho, regulamento)
+ * vai direto para a ticketeria.
  */
 export const registrationCta = {
-  label: "Quero ser avisado",
-  href: "/lista-de-espera",
-  note: "As inscrições ainda não abriram. Entre na lista de espera e receba o aviso de abertura por e-mail e WhatsApp.",
+  label: "Inscreva-se",
+  href: registrationUrl,
+  note: "Inscrições no Ticket Sports, a plataforma oficial de inscrição da prova.",
 } satisfies Cta;
 
+/**
+ * CTA da página da etapa: a venda dela, quando tem; sem link de venda, o
+ * contato da organização.
+ */
 export const etapaCta = (etapa: Etapa): Cta =>
   etapa.registrationUrl
     ? {
         label: "Inscreva-se",
         href: etapa.registrationUrl,
-        note: "Você vai para a página oficial de inscrição da Thomé & Santos.",
+        note: "Inscrições no Ticket Sports, a plataforma oficial de inscrição da prova.",
       }
     : {
-        label: "Quero ser avisado",
-        href: `/lista-de-espera?etapa=${etapa.slug}`,
-        note: `As inscrições da etapa ${etapa.name} ainda não abriram. Entre na lista e receba o aviso de abertura.`,
+        label: "Fale com a gente",
+        href: "/contato",
+        note: `As inscrições da etapa ${etapa.name} ainda não abriram.`,
       };
 
 /* ---------------------------------------------------------------------------
  * Regulamento (fonte viva no Google Docs, sem transcrição)
  * ------------------------------------------------------------------------- */
 
-/** PENDÊNCIA 6: sem documento publicado, a página entra em estado vazio. */
-export const regulamentoSource = {
-  docId: null as string | null,
-  exportUrl: null as string | null,
-  viewUrl: null as string | null,
-} as const;
+/**
+ * Regulamento oficial, no mesmo esquema da Meia de Curitiba: a fonte é o
+ * Google Doc da organização, e a página /regulamento lê o texto dele
+ * (exportação pública — o doc está compartilhado por link) e se refaz
+ * sozinha. Editar o doc é editar o site, em até `revalidateSeconds`.
+ */
+const regulamentoDocId = "1hCOcA8SbU-XR4vMjM7NX31SIDJ9AFuO3KOWqSGcBsJw";
 
-export const regulamentoExportUrl = regulamentoSource.docId
-  ? `https://docs.google.com/document/d/${regulamentoSource.docId}/export?format=txt`
-  : null;
-
-export const regulamentoPage = {
+export const regulamento = {
+  docId: regulamentoDocId,
+  /** Texto puro do doc: a estrutura sai da numeração, sem HTML de terceiros. */
+  textUrl: `https://docs.google.com/document/d/${regulamentoDocId}/export?format=txt`,
+  /** PDF gerado pelo próprio Google, sempre igual à versão atual do doc. */
+  pdfUrl: `https://docs.google.com/document/d/${regulamentoDocId}/export?format=pdf`,
+  /** Leitura pública do doc, para o aviso de erro. */
+  viewUrl: `https://docs.google.com/document/d/${regulamentoDocId}/view`,
+  /** De quanto em quanto tempo, no máximo, o site relê o doc. */
+  revalidateSeconds: 300,
   intro: {
     eyebrow: "Regulamento oficial",
-    title: "O documento do circuito",
+    title: "Regulamento",
     description:
-      "O texto abaixo é o regulamento oficial do Circuito Verão, carregado direto do Google Docs. Qualquer ajuste feito pela organização no documento aparece aqui — sem cópia intermediária.",
+      "As regras do Circuito Verão 2027 em Caiobá: prova, kits, inscrições, premiação, percurso e categorias. Esta página acompanha o documento oficial da organização.",
   } satisfies SectionIntro,
-  sourceNote: "Fonte: documento oficial no Google Docs, editável pela organização.",
-  emptyState: {
-    eyebrow: "Regulamento oficial",
-    title: "Regulamento a publicar",
-    description:
-      "A organização ainda não publicou o regulamento do Circuito Verão 2027. Quando publicar, o documento aparece aqui na íntegra. Até lá, entre na lista de espera para receber o aviso.",
-  } satisfies SectionIntro,
+  pdfLabel: "Baixar em PDF",
+  /** "Lido do documento oficial em 10/12/2026 14:05 · atualiza sozinho…" */
+  fetchedPrefix: "Lido do documento oficial em",
+  fetchedSuffix: "atualiza sozinho a cada 5 minutos",
+  sectionsLabel: "Seções",
+  /** Quando o Google não responde: o caminho para o documento direto. */
+  unavailable: {
+    title: "Não conseguimos carregar o regulamento agora.",
+    text: "O texto vem direto do documento oficial da organização. Enquanto ele não responde, você pode ler o regulamento no próprio documento ou baixar o PDF.",
+    cta: "Abrir o documento oficial",
+  },
 } as const;
 
 /* ---------------------------------------------------------------------------
@@ -307,15 +322,15 @@ export const etapasSection = {
  * Números
  * ------------------------------------------------------------------------- */
 
-/** Apresentação: data e sede (slide 05) e a premissa de 1.000 atletas por etapa (slide 08). */
+/** Data e sede da apresentação (slide 05); participantes previstos do regulamento (item 1.1). */
 export const numbers = {
   eyebrow: "A etapa em números",
   items: [
-    { id: "data", value: "24/01", label: "Data da prova", detail: "Domingo, 24 de janeiro de 2027, em Caiobá, Matinhos." },
-    { id: "atletas", value: "1.000", label: "Atletas previstos · meta", detail: "Nas provas de 5 e 10 km." },
+    { id: "data", value: "24/01", label: "Data da prova", detail: "Domingo, 24 de janeiro de 2027, largada às 06:30, em Caiobá." },
+    { id: "participantes", value: "3.000", label: "Participantes previstos", detail: "Corredores e caminhantes nas provas de 5 e 10 km." },
     { id: "distancias", value: "2", label: "Distâncias", detail: "5 km e 10 km na orla de Caiobá." },
   ] satisfies StatItem[],
-  note: "Meta de planejamento da etapa.",
+  note: "Segundo o regulamento oficial da prova.",
 };
 
 /* ---------------------------------------------------------------------------
@@ -386,71 +401,64 @@ export const legado = {
 };
 
 /* ---------------------------------------------------------------------------
- * Lista de espera
+ * Contato
  * ------------------------------------------------------------------------- */
 
-export const waitlist = {
+/**
+ * Página /contato. O formulário grava uma oportunidade no CRM da Thome &
+ * Santos (`POST /api/opportunities`, via app/api/oportunidades/route.ts), com
+ * `source: "circuito-verao:contato"`.
+ *
+ * O assunto vira o `type` da oportunidade, com os valores que o CRM conhece
+ * (crm_ts, OpportunityType). "Outro assunto" vai sem tipo e cai na triagem.
+ */
+export const contact = {
   intro: {
-    eyebrow: "Lista de espera",
-    title: "Seja o primeiro a saber",
+    eyebrow: "Contato",
+    title: "Fale com a organização",
     description:
-      "As inscrições ainda não abriram. Deixe o seu contato, escolha a sua distância e receba o aviso de abertura antes de todo mundo.",
+      "Dúvida sobre a prova, a inscrição ou o kit? Mande a sua mensagem e a equipe da Thome & Santos responde por e-mail.",
   } satisfies SectionIntro,
-  benefits: [
-    "Aviso de abertura das inscrições por e-mail e WhatsApp",
-    "Acesso ao primeiro lote assim que a venda abrir",
-    "Datas, percursos e kit em primeira mão",
+  /** E-mail direto, para quem prefere escrever. */
+  emailLead: "Prefere escrever direto?",
+  email: "contato@thomeesantos.com.br",
+  subjects: [
+    { id: "duvida", type: "duvida", label: "Dúvida sobre a prova" },
+    { id: "inscricao", type: "inscricao", label: "Inscrição e pagamento" },
+    { id: "patrocinio", type: "patrocinio", label: "Patrocínio e parcerias" },
+    { id: "outro", type: "", label: "Outro assunto" },
   ],
   fields: {
     name: "Nome completo",
     email: "E-mail",
-    whatsapp: "WhatsApp",
-    whatsappPlaceholder: "(41) 99999-9999",
-    city: "Cidade onde mora",
-    etapas: "Qual etapa você quer correr?",
-    distance: "Distância de interesse",
-  },
-  distances: [
-    { id: "5k", value: "5 km", label: "5 km", detail: "para começar ou acelerar" },
-    { id: "10k", value: "10 km", label: "10 km", detail: "o desafio da orla" },
-    { id: "indeciso", value: "Ainda não sei", label: "Ainda não sei", detail: "decido depois" },
-  ],
-  cities: [
-    "Curitiba",
-    "São José dos Pinhais",
-    "Matinhos",
-    "Ponta Grossa",
-    "Joinville",
-  ],
-  consent: {
-    notice: "Quero receber o aviso de abertura das inscrições por e-mail e WhatsApp.",
-    partners: "Aceito receber novidades de parceiros e patrocinadores do Circuito Verão.",
+    phone: "WhatsApp (opcional)",
+    phonePlaceholder: "(41) 99999-9999",
+    subject: "Sobre o que você quer falar?",
+    message: "Mensagem",
+    messagePlaceholder: "Escreva aqui a sua dúvida ou o seu pedido.",
   },
   privacy: {
-    text: "Seus dados são usados só para avisar sobre o Circuito Verão, conforme a nossa",
+    text: "Usamos estes dados só para responder ao seu contato, conforme a nossa",
     linkLabel: "Política de Privacidade",
     href: "/politica-de-privacidade",
   },
-  submitLabel: "Quero ser avisado",
+  submitLabel: "Enviar mensagem",
   sendingLabel: "Enviando…",
   success: {
-    title: "Você está na lista",
-    text: "Assim que as inscrições abrirem, você recebe o aviso por e-mail e WhatsApp. Até a largada!",
+    title: "Mensagem enviada",
+    text: "Recebemos o seu contato. A equipe da Thome & Santos responde pelo e-mail que você informou.",
   },
   errors: {
-    name: "Escreva nome e sobrenome.",
+    name: "Escreva o seu nome.",
     email: "Confira o e-mail — falta algo nele.",
-    whatsapp: "Informe o WhatsApp com DDD.",
-    city: "Informe a sua cidade.",
-    etapas: "Escolha pelo menos uma etapa.",
-    distance: "Escolha uma distância.",
-    notice: "Marque para receber o aviso de abertura.",
-    submit: "Não conseguimos enviar agora. Tente de novo em instantes.",
+    phone: "Confira o número: só dígitos, espaço, parênteses e traço.",
+    subject: "Escolha um assunto.",
+    message: "Escreva a sua mensagem.",
+    submit: "Não conseguimos enviar agora. Tente de novo ou escreva para contato@thomeesantos.com.br.",
   },
   page: {
     description:
-      "Entre na lista de espera do Circuito Verão 2027 e receba o aviso de abertura das inscrições da etapa de Caiobá, em 24 de janeiro de 2027.",
-    backCta: { label: "Voltar para o circuito", href: "/" } satisfies Cta,
+      "Fale com a organização do Circuito Verão 2027: dúvidas sobre a prova em Caiobá, inscrição, kit e parcerias.",
   },
 };
 
@@ -467,35 +475,34 @@ export const faq = {
     {
       id: "quando",
       question: "Quando acontece o Circuito Verão?",
-      answer: "No domingo, 24 de janeiro de 2027. O horário de largada sai com o regulamento.",
+      answer: "No domingo, 24 de janeiro de 2027, com largadas a partir das 06:30: primeiro os 10 km, depois os 5 km de corrida e os 5 km de caminhada.",
     },
     {
       id: "onde",
       question: "Onde é a prova?",
       answer:
-        "Na orla de Caiobá, em Matinhos, no litoral do Paraná. O local exato da largada e da chegada sai com o regulamento.",
+        "Na orla de Caiobá, em Matinhos, no litoral do Paraná. O endereço exato da largada e da chegada ainda vai ser divulgado.",
     },
     {
       id: "distancias",
       question: "Quais são as distâncias?",
-      answer: "São duas provas: 5 km e 10 km.",
+      answer: "São duas provas: 10 km de corrida, a partir de 16 anos, e 5 km de corrida ou caminhada, a partir de 14 anos.",
     },
     {
       id: "percurso",
       question: "Como é o percurso?",
       answer:
-        "Os 5 km vão e voltam pela orla de Caiobá; o traçado está no Strava, no card da prova. O percurso dos 10 km ainda vai ser publicado.",
+        "Os dois percursos são pela orla de Caiobá. Os traçados estão no Strava, nos cards de cada prova, na página da etapa.",
     },
     {
       id: "inscricao",
       question: "As inscrições já estão abertas?",
-      answer:
-        "Ainda não. Entre na lista de espera e receba o aviso de abertura por e-mail e WhatsApp.",
+      answer: "Sim. As inscrições são feitas no Ticket Sports, a plataforma oficial de inscrição da prova.",
     },
     {
       id: "kit",
       question: "Onde retiro o kit?",
-      answer: "Na orla de Caiobá. Local, datas e horários de retirada saem com o regulamento.",
+      answer: "Local, data e horário da entrega de kits ainda vão ser divulgados. Não há entrega de kit no dia da prova.",
     },
     {
       id: "verao-maior",
@@ -507,7 +514,7 @@ export const faq = {
       id: "organizacao",
       question: "Quem organiza?",
       answer:
-        "A Thomé & Santos Eventos Esportivos, de Curitiba — a mesma organização da Meia Maratona Internacional de Curitiba, da Corrida Verde e do Circuito KM1.",
+        "A Thome & Santos Eventos Esportivos, de Curitiba — a mesma organização da Meia Maratona Internacional de Curitiba, da Corrida Verde e do Circuito KM1.",
     },
   ] satisfies FaqItem[],
 };
@@ -518,7 +525,7 @@ export const faq = {
 
 /** Apresentação, slide 12. */
 export const finalCta = {
-  eyebrow: "Circuito Verão Thomé & Santos",
+  eyebrow: "Circuito Verão Thome & Santos",
   lines: [
     [{ text: "Uma prova." }],
     [{ text: "Um fim de semana incrível." }],
@@ -537,18 +544,17 @@ export const etapaPage = {
     title: "Escolha a sua distância",
   } satisfies SectionIntro,
   /**
-   * Os dois cards de prova. Sem horário (PENDÊNCIA 3). Os 5 km têm o traçado
-   * no Strava; os 10 km ainda não têm percurso (PENDÊNCIA 4).
+   * Os dois cards de prova, cada um com o traçado no Strava.
    */
   races: [
     {
       id: "5k",
       eyebrow: "Prova",
       icon: "run",
-      title: "Corrida de rua",
+      title: "Corrida e caminhada",
       badge: "5 KM",
-      description: "Para quem está começando, para quem quer acelerar e para correr com a família.",
-      meta: ["Vai e volta pela orla de Caiobá"],
+      description: "Correndo ou caminhando: para quem está começando, para quem quer acelerar e para ir com a família.",
+      meta: ["Corrida e caminhada · a partir de 14 anos", "Pela orla de Caiobá"],
       link: { label: "Ver o percurso no Strava", href: "https://www.strava.com/routes/3565851729344728950" },
     },
     {
@@ -558,7 +564,8 @@ export const etapaPage = {
       title: "Corrida de rua",
       badge: "10 KM",
       description: "O desafio da orla: dez quilômetros com o mar ao lado.",
-      meta: ["Percurso na orla · traçado a publicar"],
+      meta: ["Corrida · a partir de 16 anos · primeira largada, às 06:30", "Pela orla de Caiobá"],
+      link: { label: "Ver o percurso no Strava", href: "https://www.strava.com/routes/3565870666570170188" },
     },
   ] satisfies CardItem[],
   aboutEyebrow: "A cidade",
@@ -580,4 +587,5 @@ export const mainNav: NavItem[] = [
   { label: "Dúvidas", href: "#faq" },
   { label: "Marcas", href: "/marcas" },
   { label: "Regulamento", href: "/regulamento" },
+  { label: "Contato", href: "/contato" },
 ];

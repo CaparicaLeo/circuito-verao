@@ -1,181 +1,151 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
-import { CTAButton } from "@/components/ui/CTAButton";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import type { RegulamentoDocument, RegulamentoItem } from "@/data/types";
-import {
-  event,
-  regulamentoPage,
-  regulamentoSource,
-  registrationCta,
-  siteUrl,
-} from "@/data/event";
-import { getRegulamento } from "@/lib/regulamento";
+import { event, regulamento, siteUrl } from "@/data/event";
+import { getRegulamento, type RegulamentoBlock } from "@/lib/regulamento";
 
 /**
- * Página do regulamento oficial. É uma página, e não mais uma seção da LP,
- * porque o texto legal é longo demais para dividir espaço com o cartaz.
+ * Regulamento oficial, no mesmo esquema da Meia de Curitiba: o texto vem do
+ * Google Doc da organização (ver `regulamento` em data/event.ts). A página é
+ * estática e se refaz no máximo a cada 5 minutos (ISR): quem edita o doc vê a
+ * mudança no site sem deploy. Precisa ser literal — o Next lê este valor na
+ * compilação. Mantenha igual a `regulamento.revalidateSeconds`.
  *
- * Fonte viva: o conteúdo vem do Google Docs a cada visita (ver
- * `regulamentoSource` em data/event.ts). Sem `"use client"`, sem GSAP — é
- * documento, e o leitor precisa de Ctrl+F, não de animação.
+ * Sem `"use client"` e sem GSAP: é documento, e o leitor precisa de Ctrl+F,
+ * não de animação.
  */
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 const description =
-  "Regulamento oficial do Circuito Verão 2027, na íntegra e direto do Google Docs — o documento que vale no dia da prova.";
+  "Regulamento oficial do Circuito Verão 2027 em Caiobá: prova, kits, inscrições, premiação, percurso e categorias.";
 
-/**
- * Enquanto o documento não existe, a página é só o estado vazio — conteúdo
- * raso que não deve ir para o índice. `noindex, follow`: o buscador não lista
- * a página, mas segue o link de volta para a LP. Quando o documento entra, a
- * mesma chamada (deduplicada pelo fetch) libera a indexação sozinha.
- */
-export async function generateMetadata(): Promise<Metadata> {
-  const regulamento = await getRegulamento();
-  const url = `${siteUrl}/regulamento`;
-
-  return {
-    title: "Regulamento",
+export const metadata: Metadata = {
+  title: "Regulamento",
+  description,
+  alternates: { canonical: `${siteUrl}/regulamento` },
+  // O `openGraph` da página substitui o da raiz inteiro (o Next não mescla
+  // o objeto): sem repetir `images`, o link do regulamento sairia sem foto.
+  openGraph: {
+    url: `${siteUrl}/regulamento`,
+    title: "Regulamento · Circuito Verão",
     description,
-    alternates: { canonical: url },
-    robots: regulamento ? undefined : { index: false, follow: true },
-    // O `openGraph` da página substitui o da raiz inteiro (o Next não mescla
-    // o objeto): sem repetir `images`, o link do regulamento sairia sem foto.
-    openGraph: {
-      url,
-      title: "Regulamento · Circuito Verão",
-      description,
-      ...(event.ogImage ? { images: [{ url: event.ogImage.src, width: event.ogImage.width, height: event.ogImage.height, alt: event.ogImage.alt }] } : {}),
-    },
-    twitter: { title: "Regulamento · Circuito Verão", description },
-  };
+    ...(event.ogImage
+      ? { images: [{ url: event.ogImage.src, width: event.ogImage.width, height: event.ogImage.height, alt: event.ogImage.alt }] }
+      : {}),
+  },
+  twitter: { title: "Regulamento · Circuito Verão", description },
+};
+
+const hora = new Intl.DateTimeFormat("pt-BR", {
+  dateStyle: "short",
+  timeStyle: "short",
+  timeZone: "America/Sao_Paulo",
+});
+
+/** Botão de contorno da página (PDF e documento), no raio dos controles do site. */
+const outlineLink =
+  "label-condensed inline-flex w-fit items-center gap-3 rounded-control border border-line-strong px-6 py-3.5 text-xs text-ink transition-colors hover:border-accent-ink hover:text-accent-ink";
+
+function Blocks({ blocks }: { blocks: RegulamentoBlock[] }) {
+  return blocks.map((block, index) => {
+    if (block.type === "clause") {
+      return (
+        <p key={index} className="grid gap-1 leading-relaxed text-ink sm:grid-cols-[4.5rem_1fr] sm:gap-4">
+          <span className="label-condensed pt-0.5 text-[0.8rem] text-accent-ink">{block.number}</span>
+          <span>{block.text}</span>
+        </p>
+      );
+    }
+    if (block.type === "bullets") {
+      return (
+        <ul key={index} className="flex flex-col gap-2 sm:pl-[5.5rem]">
+          {block.items.map((item, i) => (
+            <li key={i} className="flex items-start gap-3 leading-relaxed text-ink">
+              <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
+              {item}
+            </li>
+          ))}
+        </ul>
+      );
+    }
+    return (
+      <p key={index} className="leading-relaxed text-ink-muted sm:pl-[5.5rem]">
+        {block.text}
+      </p>
+    );
+  });
 }
 
 export default async function RegulamentoPage() {
-  const regulamento = await getRegulamento();
-
-  const intro = regulamento ? regulamentoPage.intro : regulamentoPage.emptyState;
+  const doc = await getRegulamento();
 
   return (
     <Section tone="sand" className="pt-28 sm:pt-32 lg:pt-40">
-      <div className="mx-auto max-w-3xl">
-        {/* O título visível É o <h1> da página — antes havia um <h1>
-            sr-only com o mesmo texto e um <h2> repetindo-o. */}
-        <SectionHeader intro={intro} as="h1" />
+      {/* O título visível É o <h1> da página. */}
+      <SectionHeader intro={regulamento.intro} as="h1">
+        <a href={regulamento.pdfUrl} target="_blank" rel="noopener noreferrer" className={outlineLink}>
+          {regulamento.pdfLabel}
+          <span className="sr-only"> (abre em nova aba)</span>
+          <span aria-hidden>↓</span>
+        </a>
+      </SectionHeader>
 
-        {/*
-          A fonte é parte da honestidade da página: o texto não é uma cópia
-          nossa, e quem atualiza é a Thomé & Santos. Dizer isso aqui evita que
-          o leitor trate o site como o autor do documento.
-        */}
-        <p className="label-condensed mt-5 text-[0.65rem] leading-relaxed text-ink-muted">
-          {regulamentoPage.sourceNote}
-        </p>
+      {doc ? (
+        <div className="mt-14 grid gap-12 lg:mt-20 lg:grid-cols-[15rem_1fr] lg:gap-16">
+          <nav aria-label="Seções do regulamento" className="lg:sticky lg:top-28 lg:self-start">
+            <p className="label-condensed mb-4 text-[0.68rem] text-ink-muted">{regulamento.sectionsLabel}</p>
+            <ol className="flex flex-col gap-2 border-l border-line pl-4">
+              {doc.sections.map((section) => (
+                <li key={section.id}>
+                  <a
+                    href={`#${section.id}`}
+                    className="label-condensed flex gap-2 text-[0.72rem] text-ink/80 transition-colors hover:text-accent-ink"
+                  >
+                    <span className="text-accent-ink">{section.number}</span>
+                    {section.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
 
-        {regulamento ? (
-          <RegulamentoDocumento document={regulamento} />
-        ) : (
-          <RegulamentoIndisponivel />
-        )}
-      </div>
-    </Section>
-  );
-}
+          <div className="flex min-w-0 flex-col gap-14">
+            <header className="flex flex-col gap-3">
+              <h2 className="title-sans text-[clamp(1.5rem,3.2vw,2.2rem)] leading-tight">{doc.title}</h2>
+              <p className="label-condensed text-[0.66rem] text-ink-muted">
+                {regulamento.fetchedPrefix} {hora.format(doc.fetchedAt)} · {regulamento.fetchedSuffix}
+              </p>
+            </header>
 
-/**
- * Render do documento. Cada capítulo é uma <section> com âncora própria, os
- * itens numerados abrem o parágrafo e as linhas de continuação (sub-itens do
- * 1.1, listas de kit e valor, tabela de categorias do cap. 10) vêm indentadas.
- *
- * As linhas da tabela FEMININA/MASCULINA chegam com vários espaços internos
- * — por isso `whitespace-pre-wrap`: preservar a coluna como está no original.
- */
-function RegulamentoDocumento({ document }: { document: RegulamentoDocument }) {
-  return (
-    <div className="mt-14 flex flex-col gap-14">
-      {document.chapters.map((chapter) => (
-        <section
-          key={chapter.number}
-          id={`capitulo-${chapter.number}`}
-          className="scroll-mt-24"
-        >
-          <h2 className="title-sans flex flex-wrap items-baseline gap-x-4 gap-y-1 text-2xl sm:text-3xl">
-            <span className="text-accent-ink">{chapter.number}</span>
-            <span>{chapter.title}</span>
-          </h2>
+            {doc.intro.length > 0 ? (
+              <div className="flex flex-col gap-4">
+                <Blocks blocks={doc.intro} />
+              </div>
+            ) : null}
 
-          <div className="mt-8 flex flex-col gap-7">
-            {chapter.items.map((item, index) => (
-              <RegulamentoItemView
-                key={`${chapter.number}-${index}`}
-                item={item}
-              />
+            {doc.sections.map((section) => (
+              <section key={section.id} id={section.id} className="flex scroll-mt-28 flex-col gap-4">
+                <h3 className="title-sans flex items-baseline gap-3 border-b border-line pb-3 text-[clamp(1.3rem,2.4vw,1.8rem)]">
+                  <span className="text-accent-ink">{section.number}.</span>
+                  {section.title}
+                </h3>
+                <Blocks blocks={section.blocks} />
+              </section>
             ))}
+
+            {doc.closing ? <p className="label-condensed text-xs text-ink-muted">{doc.closing}</p> : null}
           </div>
-        </section>
-      ))}
-
-      {document.issuedAt ? (
-        <p className="text-base leading-relaxed text-ink-muted">
-          {document.issuedAt}
-        </p>
-      ) : null}
-    </div>
-  );
-}
-
-function RegulamentoItemView({ item }: { item: RegulamentoItem }) {
-  const [lead, ...continuacao] = item.lines;
-
-  return (
-    <div className="flex flex-col gap-2.5">
-      <p className="text-base leading-relaxed text-ink-muted sm:text-[1.05rem]">
-        {item.number ? (
-          <span className="label-condensed mr-3 text-[0.7rem] text-accent-ink">
-            {item.number}
-          </span>
-        ) : null}
-        {lead}
-      </p>
-
-      {continuacao.map((line, index) => (
-        <p
-          key={index}
-          className="whitespace-pre-wrap pl-5 text-base leading-relaxed text-ink-muted sm:pl-8 sm:text-[1.05rem]"
-        >
-          {line}
-        </p>
-      ))}
-    </div>
-  );
-}
-
-/**
- * Estado vazio honesto (regra 1): o documento não foi publicado, ou o fetch
- * falhou. Nenhum texto é inventado. A fonte que existe passa a ser a página
- * oficial da prova, e o link para o Google Docs só aparece quando há documento
- * — apontar para `null` seria um link morto no lugar do estado vazio.
- */
-function RegulamentoIndisponivel() {
-  return (
-    <div className="mt-12 flex flex-col items-start gap-6">
-      <CTAButton href={registrationCta.href} animateIn={false}>
-        {registrationCta.label}
-      </CTAButton>
-
-      {regulamentoSource.viewUrl ? (
-        <Link
-          href={regulamentoSource.viewUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="label-condensed text-[0.7rem] text-ink-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent-ink"
-        >
-          Abrir o documento no Google Docs
-        </Link>
-      ) : null}
-    </div>
+        </div>
+      ) : (
+        <div className="mt-12 flex max-w-2xl flex-col gap-5">
+          <h2 className="title-sans text-[clamp(1.6rem,3.6vw,2.4rem)]">{regulamento.unavailable.title}</h2>
+          <p className="leading-relaxed text-ink-muted">{regulamento.unavailable.text}</p>
+          <a href={regulamento.viewUrl} target="_blank" rel="noopener noreferrer" className={outlineLink}>
+            {regulamento.unavailable.cta} <span aria-hidden>↗</span>
+          </a>
+        </div>
+      )}
+    </Section>
   );
 }

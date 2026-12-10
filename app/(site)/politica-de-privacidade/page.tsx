@@ -8,7 +8,7 @@ import { type PolicyBlock, privacyPolicy } from "@/data/privacidade";
 
 const title = "Política de Privacidade";
 const description =
-  "Como a Thomé & Santos coleta, usa, guarda e protege os dados de quem visita o site do Circuito Verão ou entra na lista de espera, de acordo com a LGPD.";
+  "Como a Thome & Santos coleta, usa, guarda e protege os dados de quem visita o site do Circuito Verão ou fala com a organização, de acordo com a LGPD.";
 
 export const metadata: Metadata = {
   title,

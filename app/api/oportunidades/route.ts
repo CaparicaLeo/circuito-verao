@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 
 /**
- * Oportunidades (formulário da página /marcas).
+ * Oportunidades: os formulários de /marcas (`circuito-verao:marcas`) e de
+ * /contato (`circuito-verao:contato`).
  *
  * Proxy server-side para `POST /api/opportunities` do backend — o token de
  * API mora em variável de ambiente no servidor (CONTACT_API_TOKEN) e nunca
@@ -70,6 +71,12 @@ export async function POST(request: Request) {
   }
 
   const body = rawBody as Record<string, unknown>;
+
+  // Campo-isca do contato preenchido: responde sucesso para o robô não tentar
+  // de novo, e não grava nada no CRM.
+  if (typeof body.website === "string" && body.website.trim()) {
+    return NextResponse.json({ ok: true }, { status: 201 });
+  }
 
   const emailRaw = typeof body.email === "string" ? body.email.trim() : "";
   if (!emailRaw) {

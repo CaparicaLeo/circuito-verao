@@ -50,7 +50,7 @@ export async function generateMetadata({
 /**
  * Página da etapa: o destino dos anúncios de cada cidade. Repete o que é do
  * circuito (o fim de semana, o fecho) e troca o que é da etapa (foto, cidade,
- * data, provas, CTA com a etapa já marcada na lista de espera).
+ * data, provas, CTA de inscrição no Ticket Sports).
  *
  * Tons: roxo (hero) · neutro (cidade) · roxo (provas) · neutro (fim de
  * semana) · lilás (outras etapas) · roxo (fecho).

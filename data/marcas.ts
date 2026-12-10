@@ -63,8 +63,8 @@ export const marcas = {
     items: [
       { id: "etapa", value: "R$ 0,9 a 1,5 mi", label: "Na etapa de Caiobá", detail: "Em despesas de visitantes vinculadas à etapa." },
       { id: "atletas", value: "1.000", label: "Atletas previstos · meta", detail: "Cada um com cerca de dois acompanhantes." },
-      { id: "base", value: "130 mil", label: "Base histórica de inscritos", detail: "Pessoas na base da Thomé & Santos." },
-      { id: "contatos", value: "78 mil", label: "Contatos que recebem o calendário", detail: "Aceitaram receber as provas da Thomé & Santos." },
+      { id: "base", value: "130 mil", label: "Base histórica de inscritos", detail: "Pessoas na base da Thome & Santos." },
+      { id: "contatos", value: "78 mil", label: "Contatos que recebem o calendário", detail: "Aceitaram receber as provas da Thome & Santos." },
     ] satisfies StatItem[],
     premises:
       "Premissas: 1.000 atletas na etapa, 2 acompanhantes por atleta, 2 dias de consumo, R$ 150 a 250 por pessoa por dia. Não é faturamento garantido nem impacto líquido, e não soma o público do Verão Maior.",
@@ -104,7 +104,7 @@ export const marcas = {
       eyebrow: "Fale com a gente",
       title: "Leve a sua marca para a orla",
       description:
-        "Conte o que a sua marca procura. O comercial da Thomé & Santos responde com as cotas e os formatos disponíveis para 2027.",
+        "Conte o que a sua marca procura. O comercial da Thome & Santos responde com as cotas e os formatos disponíveis para 2027.",
     } satisfies SectionIntro,
     fields: {
       name: "Seu nome",
@@ -118,7 +118,7 @@ export const marcas = {
     sendingLabel: "Enviando…",
     success: {
       title: "Recebemos o seu contato",
-      text: "O comercial da Thomé & Santos responde em até dois dias úteis.",
+      text: "O comercial da Thome & Santos responde em até dois dias úteis.",
     },
     errors: {
       name: "Informe o seu nome.",

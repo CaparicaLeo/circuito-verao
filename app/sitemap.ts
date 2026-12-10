@@ -6,7 +6,7 @@ import { getRegulamento } from "@/lib/regulamento";
 /** Refeito de hora em hora: o regulamento pode ser publicado sem deploy. */
 export const revalidate = 3600;
 
-/** Rotas: a home, a(s) etapa(s), marcas, a lista de espera, a política de privacidade e, quando houver documento, o regulamento. */
+/** Rotas: a home, a(s) etapa(s), marcas, o contato, a política de privacidade e, quando houver documento, o regulamento. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const regulamento = await getRegulamento();
 
@@ -23,7 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     })),
     { url: `${siteUrl}/marcas`, changeFrequency: "monthly", priority: 0.5 },
-    { url: `${siteUrl}/lista-de-espera`, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${siteUrl}/contato`, changeFrequency: "monthly", priority: 0.5 },
     { url: `${siteUrl}/politica-de-privacidade`, changeFrequency: "yearly", priority: 0.2 },
     ...(regulamento
       ? [{ url: `${siteUrl}/regulamento`, changeFrequency: "weekly" as const, priority: 0.7 }]
