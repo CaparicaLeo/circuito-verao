@@ -19,7 +19,7 @@ function useReveal<T extends HTMLElement>() {
   });
 }
 
-/** Abertura: a ponte de Guaratuba ao pôr do sol, o laranja do slide 08. */
+/** Abertura: a chegada ao pôr do sol, o laranja do slide 08. */
 export function MarcasHero() {
   const root = useGsapScroll<HTMLElement>(({ scope, prefersReducedMotion, gsap }) => {
     parallax(scope.querySelector("[data-hero-media]"), { prefersReducedMotion, trigger: scope, strength: 10 });

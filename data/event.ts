@@ -17,27 +17,26 @@ import { formatEventDate, formatEventDateShort } from "@/lib/format";
  * CIRCUITO VERÃO 2027 — TODO o conteúdo do site mora aqui.
  *
  * Fontes, na ordem em que valem:
- *   1. Manual de Marca 2027 (Davis von Randow) — nome, etapas, voz, pilares;
- *   2. Deck comercial "CIRCUITO VERÃO" (12 slides) — conceito, números,
- *      timeline do fim de semana, Verão Maior, legado, oportunidades;
- *   3. Criativo "Save the date" — 24/01.
+ *   1. Apresentação "CIRCUITO VERÃO CAIOBA+thome" (dez/2026, PDF na raiz do
+ *      repositório) — a edição 2027 tem UMA etapa, em Caiobá (Matinhos), em
+ *      24/01/2027, com provas de 5 e 10 km. Confirmado também pela organização.
+ *      As outras cidades e as quatro etapas da apresentação são de 2028 e não
+ *      entram no site;
+ *   2. Manual de Marca 2027 (Davis von Randow) — nome, voz, pilares;
+ *   3. Percurso dos 5 km no Strava (rota 3565851729344728950, "5KM CIRCUITO
+ *      VERÃO - CAIOBÁ").
  *
  * PENDÊNCIAS (o que a Thomé & Santos ainda não confirmou — fica null e o
  * componente cai no estado vazio; NADA de palpite):
  *   1. Webfont da Gendy (ver app/fonts.ts).
- *   2. Data de cada etapa. O deck traz 10, 17 e 24/01/2027 com "ordem das
- *      cidades a definir"; o save the date diz 24/01 sem cidade. Nenhuma data
- *      é atribuída a uma cidade até a organização dizer qual é qual.
- *   3. Link de inscrição (ticketeria) de cada etapa. Até lá, todo CTA leva à
- *      lista de espera.
- *   4. Local de largada/arena e horário de cada etapa.
+ *   2. Link de inscrição (ticketeria). Até lá, todo CTA leva à lista de espera.
+ *   3. Local de largada/arena e horário. A data (24/01/2027) está confirmada;
+ *      o horário não, por isso `date` guarda só o dia.
+ *   4. Percurso dos 10 km.
  *   5. Preço e lotes.
  *   6. Regulamento (Google Docs) — mesmo mecanismo da Corrida Verde.
  *   7. Domínio de produção (ver `fallbackSiteUrl`).
- *   8. Foto de Praia de Leste: a do kit tem marca d'água de terceiro
- *      ("viagensecaminhos.com"). Precisa de licença ou de outra foto antes de
- *      publicar.
- *   9. Imagem de compartilhamento: a atual foi montada aqui (foto do hero +
+ *   8. Imagem de compartilhamento: a atual foi montada aqui (foto do hero +
  *      assinatura); trocar pela arte oficial quando houver.
  * ========================================================================= */
 
@@ -47,8 +46,8 @@ export const event = {
   /** Assinatura institucional (manual 05.2). */
   tagline: "O verão em movimento.",
   season: "2027",
-  /** O que está confirmado sobre o calendário: o mês. */
-  period: "Janeiro de 2027",
+  /** A data da etapa por extenso, para eyebrow e rótulos. */
+  period: "24 de janeiro de 2027",
   region: "Litoral do Paraná",
   state: "PR",
   organizer: {
@@ -100,48 +99,28 @@ export const event = {
 };
 
 /* ---------------------------------------------------------------------------
- * As três etapas
+ * A etapa
  * ------------------------------------------------------------------------- */
 
 /**
- * Ordem e nomes do manual (05.3): Etapa 01 Guaratuba, 02 Caiobá, 03 Praia de
- * Leste. Município de cada uma, do deck (slide 04). Tagline e impacto local,
- * do deck. São três eventos independentes (deck, slide 03): cada um tem a
- * própria data, o próprio link de venda e o próprio regulamento.
+ * A edição 2027 tem uma etapa só, em Caiobá (apresentação de dez/2026). A
+ * estrutura continua sendo uma lista porque o circuito cresce em 2028: quando
+ * entrar outra etapa, ela entra aqui e as páginas, o formulário e o JSON-LD
+ * passam a mostrá-la sozinhos.
  *
- * Para publicar uma data: preencha `date` com o ISO (fuso -03:00). O rótulo,
- * a ficha da etapa, o FAQ e o JSON-LD passam a exibi-la sozinhos.
+ * `date` guarda só o dia ("2027-01-24"): o horário de largada não foi
+ * confirmado (PENDÊNCIA 3), e um ISO com hora afirmaria uma que ninguém deu.
  */
 export const etapas: Etapa[] = [
   {
-    slug: "guaratuba",
-    number: "01",
-    name: "Guaratuba",
-    city: "Guaratuba",
-    tagline: "Esporte, natureza e turismo em movimento.",
-    description:
-      "A baía, a ponte e o mar no mesmo cenário. A etapa de Guaratuba valoriza a paisagem e estimula a hotelaria, a gastronomia, o comércio e os serviços de lazer da cidade.",
-    date: null,
-    startTime: null,
-    venue: null,
-    distances: ["5 km", "10 km"],
-    registrationUrl: null,
-    media: {
-      src: "/images/etapa-guaratuba.webp",
-      alt: "Vista aérea da ponte estaiada de Guaratuba sobre a baía, com o morro ao fundo",
-      width: 1500,
-      height: 1000,
-    },
-  },
-  {
     slug: "caioba",
-    number: "02",
+    number: "01",
     name: "Caiobá",
     city: "Matinhos",
     tagline: "Energia, movimento e experiências à beira-mar.",
     description:
       "Estrutura turística consolidada e a orla mais movimentada do litoral. Em Caiobá, a corrida se integra à convivência e ao entretenimento — é aqui que fica o palco do Verão Maior.",
-    date: null,
+    date: "2027-01-24",
     startTime: null,
     venue: null,
     distances: ["5 km", "10 km"],
@@ -153,37 +132,17 @@ export const etapas: Etapa[] = [
       height: 589,
     },
   },
-  {
-    slug: "praia-de-leste",
-    number: "03",
-    name: "Praia de Leste",
-    city: "Pontal do Paraná",
-    tagline: "Um encontro entre famílias, esporte e comunidade.",
-    description:
-      "Praia larga, clima de bairro e gente que se conhece pelo nome. Em Praia de Leste, a etapa impulsiona a economia de proximidade: pequenos negócios, alimentação e hospedagem.",
-    date: null,
-    startTime: null,
-    venue: null,
-    distances: ["5 km", "10 km"],
-    registrationUrl: null,
-    media: {
-      src: "/images/etapa-praia-de-leste.webp",
-      alt: "Vista aérea da faixa de areia de Praia de Leste, com a vegetação de restinga e o mar",
-      width: 1280,
-      height: 719,
-    },
-  },
 ];
 
 export const getEtapa = (slug: string) => etapas.find((e) => e.slug === slug) ?? null;
 
-/** "Sábado, 24 de janeiro de 2027" ou o período confirmado. */
+/** "24 de janeiro de 2027", ou "data a definir" para etapa sem data. */
 export const etapaDateLabel = (etapa: Etapa) =>
-  etapa.date ? formatEventDate(etapa.date) : `${event.period} · data a definir`;
+  etapa.date ? formatEventDate(etapa.date) : "Data a definir";
 
-/** "24 jan" ou "Jan/2027". */
+/** "24/01/2027", ou "A definir". */
 export const etapaDateShort = (etapa: Etapa) =>
-  etapa.date ? formatEventDateShort(etapa.date) : "Jan/2027";
+  etapa.date ? formatEventDateShort(etapa.date) : "A definir";
 
 /* ---------------------------------------------------------------------------
  * URL do site
@@ -213,25 +172,24 @@ export const siteUrl = resolveSiteUrl(
   process.env.NEXT_PUBLIC_SITE_URL || process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL,
 );
 
-export const seoTitle = "Circuito Verão 2027 · Corridas no Litoral do Paraná";
+export const seoTitle = "Circuito Verão 2027 · Corrida em Caiobá, 24 de janeiro";
 
 export const seoDescription =
-  "Circuito Verão 2027: três corridas de rua de 5 e 10 km no litoral do Paraná — Guaratuba, Caiobá e Praia de Leste — em janeiro, dentro do Verão Maior Paraná. Organização Thomé & Santos.";
+  "Circuito Verão 2027 em Caiobá, Matinhos (PR): corridas de rua de 5 e 10 km em 24 de janeiro de 2027, dentro do Verão Maior Paraná. Organização Thomé & Santos.";
 
 /* ---------------------------------------------------------------------------
  * CTA de inscrição
  * ------------------------------------------------------------------------- */
 
 /**
- * Antes da venda, o botão recolhe o contato de quem quer o aviso. Quando uma
- * etapa abrir, ela ganha `registrationUrl` e o CTA DAQUELA etapa vira
- * "Inscreva-se" (ver `etapaCta`); o do circuito continua levando à lista
- * enquanto alguma etapa estiver fechada.
+ * Antes da venda, o botão recolhe o contato de quem quer o aviso. Quando a
+ * venda abrir, a etapa ganha `registrationUrl` e o CTA dela vira
+ * "Inscreva-se" (ver `etapaCta`).
  */
 export const registrationCta = {
   label: "Quero ser avisado",
   href: "/lista-de-espera",
-  note: "As inscrições ainda não abriram. Entre na lista de espera e receba o aviso de abertura de cada etapa por e-mail e WhatsApp.",
+  note: "As inscrições ainda não abriram. Entre na lista de espera e receba o aviso de abertura por e-mail e WhatsApp.",
 } satisfies Cta;
 
 export const etapaCta = (etapa: Etapa): Cta =>
@@ -295,18 +253,18 @@ export const hero = {
   ] satisfies HeadlineLine[],
   /** O <h1>: o que a página é. */
   headline: event.name,
-  subheadline:
-    "Três praias. Três desafios. Uma temporada inteira de experiências: corridas de 5 e 10 km em Guaratuba, Caiobá e Praia de Leste.",
-  scrollHint: "Role para conhecer as etapas",
-  marquee: [
-    "O VERÃO EM MOVIMENTO",
-    "GUARATUBA",
-    "CAIOBÁ",
-    "PRAIA DE LESTE",
-    "5 KM",
-    "10 KM",
-    "CORRA. DESCUBRA. VIVA.",
+  /** Texto da organização para a home (dez/2026): o bordão e o parágrafo. */
+  subheadline: [
+    "Um destino. Dois desafios. Infinitas experiências.",
+    "O Circuito Verão desembarca em Caiobá, celebrando o litoral paranaense com corridas de 5 e 10 km, em uma experiência que conecta esporte, energia e o melhor da estação.",
   ],
+  scrollHint: "Role para conhecer a etapa",
+  /**
+   * Faixa amarela que roda sob o hero. Pedido da organização (dez/2026): as
+   * quatro cidades do litoral, nesta ordem. É a única menção a cidades além
+   * de Matinhos no site — o resto fala só da etapa de Caiobá.
+   */
+  marquee: ["PONTAL DO PARANÁ", "GUARATUBA", "MATINHOS", "PARANAGUÁ"],
 };
 
 /* ---------------------------------------------------------------------------
@@ -319,8 +277,8 @@ export const manifesto = {
     title: "O verão é a estação dos encontros",
   } satisfies SectionIntro,
   paragraphs: [
-    "O Circuito Verão conecta esporte, turismo, entretenimento e desenvolvimento econômico em três dos destinos mais importantes do litoral paranaense.",
-    "Cada etapa transforma a corrida em um convite para descobrir a cidade, movimentar a economia local e viver o fim de semana com família e amigos.",
+    "O Circuito Verão conecta esporte, turismo, entretenimento e desenvolvimento econômico em um dos destinos mais importantes do litoral paranaense.",
+    "A prova vira um convite para descobrir Caiobá, movimentar a economia local e viver o fim de semana com família e amigos.",
   ],
   closing: "Mais do que uma competição: uma plataforma de experiências.",
   media: {
@@ -332,15 +290,15 @@ export const manifesto = {
 };
 
 /* ---------------------------------------------------------------------------
- * Etapas (seção da home)
+ * A etapa (seção da home)
  * ------------------------------------------------------------------------- */
 
 export const etapasSection = {
   intro: {
-    eyebrow: "As etapas",
-    title: "Três destinos. Uma assinatura.",
+    eyebrow: "A etapa",
+    title: "Um destino. Dois desafios.",
     description:
-      "Três eventos independentes na mesma temporada. Cada etapa tem a sua data e as suas inscrições — corra uma, duas ou as três.",
+      "Caiobá recebe o Circuito Verão em 24 de janeiro de 2027, com provas de 5 e 10 km na orla.",
   } satisfies SectionIntro,
   cardCta: "Conhecer a etapa",
 };
@@ -349,15 +307,15 @@ export const etapasSection = {
  * Números
  * ------------------------------------------------------------------------- */
 
-/** Deck, slide 03 — "metas de planejamento para o circuito completo". */
+/** Apresentação: data e sede (slide 05) e a premissa de 1.000 atletas por etapa (slide 08). */
 export const numbers = {
-  eyebrow: "O circuito em números",
+  eyebrow: "A etapa em números",
   items: [
-    { id: "etapas", value: "3", label: "Etapas", detail: "Guaratuba, Caiobá e Praia de Leste, em fins de semana diferentes." },
-    { id: "atletas", value: "3.000", label: "Atletas previstos · meta", detail: "Mil atletas por etapa, em provas de 5 e 10 km." },
-    { id: "municipios", value: "3", label: "Municípios", detail: "Guaratuba, Matinhos e Pontal do Paraná." },
+    { id: "data", value: "24/01", label: "Data da prova", detail: "Domingo, 24 de janeiro de 2027, em Caiobá, Matinhos." },
+    { id: "atletas", value: "1.000", label: "Atletas previstos · meta", detail: "Nas provas de 5 e 10 km." },
+    { id: "distancias", value: "2", label: "Distâncias", detail: "5 km e 10 km na orla de Caiobá." },
   ] satisfies StatItem[],
-  note: "Metas de planejamento para o circuito completo.",
+  note: "Meta de planejamento da etapa.",
 };
 
 /* ---------------------------------------------------------------------------
@@ -384,20 +342,20 @@ export const weekend = {
  * Verão Maior Paraná
  * ------------------------------------------------------------------------- */
 
-/** Deck, slides 05 e 07. */
+/** Apresentação, slides 05 e 07. */
 export const veraoMaior = {
   intro: {
     eyebrow: "Em conjunto com o Verão Maior Paraná",
-    title: "Três fins de semana dentro do Verão Maior",
+    title: "Uma corrida dentro do Verão Maior Paraná",
     description:
-      "As etapas acontecem junto com a programação do Verão Maior, que tem shows em Matinhos e Pontal do Paraná de 8 a 31 de janeiro de 2027. Você corre de manhã e fica para a festa.",
+      "A etapa acontece junto com a programação do Verão Maior, que tem shows em Matinhos de 8 a 31 de janeiro de 2027. Você corre de manhã e fica para a festa.",
   } satisfies SectionIntro,
   stat: {
-    id: "verao-maior-2026",
-    value: "2,56 mi",
-    label: "Pessoas nos shows do Verão Maior em 2026",
+    id: "palco-caioba-2026",
+    value: "2,26 mi",
+    label: "Pessoas nos shows do palco de Caiobá em 2026",
     detail:
-      "O maior público da história do festival, em cinco fins de semana. Fonte: Governo do Paraná, 09/02/2026 — soma de públicos dos shows, não de pessoas únicas.",
+      "Cerca de 452 mil por fim de semana, em cinco fins de semana. Fonte: Governo do Paraná, 09/02/2026 — soma de públicos dos shows, não de pessoas únicas; a média por fim de semana é cálculo próprio.",
   } satisfies StatItem,
   media: {
     src: "/images/pelotao-orla.webp",
@@ -420,9 +378,9 @@ export const legado = {
   items: [
     { id: "habitos", icon: "heart", label: "Hábitos saudáveis", detail: "Ações de incentivo à atividade física." },
     { id: "familias", icon: "smile", label: "Crianças e famílias", detail: "Recreação e convivência em família." },
-    { id: "grupos", icon: "users", label: "Grupos de corrida locais", detail: "Assessorias e grupos das cidades-sede." },
+    { id: "grupos", icon: "users", label: "Grupos de corrida locais", detail: "Assessorias e grupos de Matinhos e da região." },
     { id: "praias", icon: "wave", label: "Praias preservadas", detail: "Descarte correto e ações educativas." },
-    { id: "solidarias", icon: "hand", label: "Ações solidárias", detail: "Parcerias com entidades das sedes." },
+    { id: "solidarias", icon: "hand", label: "Ações solidárias", detail: "Parcerias com entidades de Matinhos." },
     { id: "fornecedores", icon: "bag", label: "Fornecedores regionais", detail: "Prioridade a empreendedores locais." },
   ] satisfies IconItem[],
 };
@@ -436,10 +394,10 @@ export const waitlist = {
     eyebrow: "Lista de espera",
     title: "Seja o primeiro a saber",
     description:
-      "As inscrições ainda não abriram. Deixe o seu contato, escolha as etapas que quer correr e receba o aviso de abertura antes de todo mundo.",
+      "As inscrições ainda não abriram. Deixe o seu contato, escolha a sua distância e receba o aviso de abertura antes de todo mundo.",
   } satisfies SectionIntro,
   benefits: [
-    "Aviso de abertura de cada etapa por e-mail e WhatsApp",
+    "Aviso de abertura das inscrições por e-mail e WhatsApp",
     "Acesso ao primeiro lote assim que a venda abrir",
     "Datas, percursos e kit em primeira mão",
   ],
@@ -449,7 +407,7 @@ export const waitlist = {
     whatsapp: "WhatsApp",
     whatsappPlaceholder: "(41) 99999-9999",
     city: "Cidade onde mora",
-    etapas: "Quais etapas você quer correr?",
+    etapas: "Qual etapa você quer correr?",
     distance: "Distância de interesse",
   },
   distances: [
@@ -460,10 +418,7 @@ export const waitlist = {
   cities: [
     "Curitiba",
     "São José dos Pinhais",
-    "Guaratuba",
     "Matinhos",
-    "Pontal do Paraná",
-    "Paranaguá",
     "Ponta Grossa",
     "Joinville",
   ],
@@ -494,7 +449,7 @@ export const waitlist = {
   },
   page: {
     description:
-      "Entre na lista de espera do Circuito Verão 2027 e receba o aviso de abertura das inscrições de Guaratuba, Caiobá e Praia de Leste.",
+      "Entre na lista de espera do Circuito Verão 2027 e receba o aviso de abertura das inscrições da etapa de Caiobá, em 24 de janeiro de 2027.",
     backCta: { label: "Voltar para o circuito", href: "/" } satisfies Cta,
   },
 };
@@ -512,43 +467,41 @@ export const faq = {
     {
       id: "quando",
       question: "Quando acontece o Circuito Verão?",
-      answer:
-        "Em janeiro de 2027, em três fins de semana diferentes — um para cada etapa. As datas de cada cidade serão anunciadas em breve; quem está na lista de espera recebe primeiro.",
+      answer: "No domingo, 24 de janeiro de 2027. O horário de largada sai com o regulamento.",
     },
     {
-      id: "etapas",
-      question: "Quais são as etapas?",
+      id: "onde",
+      question: "Onde é a prova?",
       answer:
-        "Etapa 01 Guaratuba, Etapa 02 Caiobá (Matinhos) e Etapa 03 Praia de Leste (Pontal do Paraná).",
+        "Na orla de Caiobá, em Matinhos, no litoral do Paraná. O local exato da largada e da chegada sai com o regulamento.",
     },
     {
       id: "distancias",
       question: "Quais são as distâncias?",
-      answer: "Cada etapa tem provas de 5 km e de 10 km.",
+      answer: "São duas provas: 5 km e 10 km.",
     },
     {
-      id: "varias",
-      question: "Posso correr mais de uma etapa?",
+      id: "percurso",
+      question: "Como é o percurso?",
       answer:
-        "Pode. São três eventos independentes na mesma temporada, cada um com a sua inscrição. Corra uma, duas ou as três.",
+        "Os 5 km vão e voltam pela orla de Caiobá; o traçado está no Strava, no card da prova. O percurso dos 10 km ainda vai ser publicado.",
     },
     {
       id: "inscricao",
       question: "As inscrições já estão abertas?",
       answer:
-        "Ainda não. Entre na lista de espera e escolha as etapas que quer correr: você recebe o aviso de abertura de cada uma por e-mail e WhatsApp.",
+        "Ainda não. Entre na lista de espera e receba o aviso de abertura por e-mail e WhatsApp.",
     },
     {
       id: "kit",
       question: "Onde retiro o kit?",
-      answer:
-        "Na própria orla da cidade da etapa. Local, datas e horários de retirada saem com o regulamento de cada etapa.",
+      answer: "Na orla de Caiobá. Local, datas e horários de retirada saem com o regulamento.",
     },
     {
       id: "verao-maior",
       question: "O que é o Verão Maior Paraná?",
       answer:
-        "É a programação de verão do Governo do Paraná no litoral, com shows em Matinhos e Pontal do Paraná de 8 a 31 de janeiro de 2027. As etapas do Circuito Verão acontecem dentro desse período.",
+        "É a programação de verão do Governo do Paraná no litoral, com shows em Matinhos de 8 a 31 de janeiro de 2027. A etapa de Caiobá acontece dentro desse período.",
     },
     {
       id: "organizacao",
@@ -563,12 +516,12 @@ export const faq = {
  * CTA final
  * ------------------------------------------------------------------------- */
 
-/** Deck, slide 12. */
+/** Apresentação, slide 12. */
 export const finalCta = {
   eyebrow: "Circuito Verão Thomé & Santos",
   lines: [
-    [{ text: "Três provas." }],
-    [{ text: "Três fins de semana." }],
+    [{ text: "Uma prova." }],
+    [{ text: "Um fim de semana incrível." }],
     [{ text: "Milhares de histórias", accent: true }, { text: "." }],
   ] satisfies HeadlineLine[],
   description: "O verão que movimenta pessoas, cidades e oportunidades.",
@@ -584,8 +537,8 @@ export const etapaPage = {
     title: "Escolha a sua distância",
   } satisfies SectionIntro,
   /**
-   * Os dois cards de prova, iguais nas três etapas. Sem trajeto (`from`/`to`)
-   * e sem horário: nada disso foi publicado (PENDÊNCIA 4).
+   * Os dois cards de prova. Sem horário (PENDÊNCIA 3). Os 5 km têm o traçado
+   * no Strava; os 10 km ainda não têm percurso (PENDÊNCIA 4).
    */
   races: [
     {
@@ -595,7 +548,8 @@ export const etapaPage = {
       title: "Corrida de rua",
       badge: "5 KM",
       description: "Para quem está começando, para quem quer acelerar e para correr com a família.",
-      meta: ["Percurso na orla · traçado a publicar"],
+      meta: ["Vai e volta pela orla de Caiobá"],
+      link: { label: "Ver o percurso no Strava", href: "https://www.strava.com/routes/3565851729344728950" },
     },
     {
       id: "10k",
@@ -608,6 +562,7 @@ export const etapaPage = {
     },
   ] satisfies CardItem[],
   aboutEyebrow: "A cidade",
+  /** Só aparece quando houver mais de uma etapa (ver OtherEtapas). */
   otherEtapas: {
     eyebrow: "O circuito",
     title: "As outras etapas",
@@ -619,7 +574,7 @@ export const etapaPage = {
  * ------------------------------------------------------------------------- */
 
 export const mainNav: NavItem[] = [
-  { label: "Etapas", href: "#etapas" },
+  { label: "A etapa", href: "#etapas" },
   { label: "O fim de semana", href: "#fim-de-semana" },
   { label: "Verão Maior", href: "#verao-maior" },
   { label: "Dúvidas", href: "#faq" },

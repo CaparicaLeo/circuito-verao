@@ -10,7 +10,7 @@ import { WeekendSection } from "@/components/sections/WeekendSection";
 import { EtapaJsonLd } from "@/components/seo/EventJsonLd";
 import { etapaDateLabel, etapas, event, getEtapa, siteUrl } from "@/data/event";
 
-/** As três páginas saem no build; slug fora da lista é 404. */
+/** Uma página por etapa, gerada no build; slug fora da lista é 404. */
 export const dynamicParams = false;
 
 export function generateStaticParams() {

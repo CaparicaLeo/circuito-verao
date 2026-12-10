@@ -108,6 +108,21 @@ export function CardListBlock({
               ))}
             </ul>
           ) : null}
+
+          {item.link ? (
+            <a
+              href={item.link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(
+                "label-condensed inline-flex items-center gap-2 text-xs text-accent-ink transition-colors hover:text-ink",
+                !item.meta?.length && "mt-auto",
+              )}
+            >
+              {item.link.label}
+              <span aria-hidden>↗</span>
+            </a>
+          ) : null}
         </article>
       ))}
     </div>

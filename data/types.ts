@@ -84,6 +84,8 @@ export type CardItem = {
   from?: string;
   to?: string;
   meta?: string[];
+  /** Link externo no pé do card (ex.: o percurso no Strava). */
+  link?: { label: string; href: string };
   featured?: boolean;
 };
 
@@ -164,8 +166,8 @@ export type RegulamentoDocument = {
   chapters: RegulamentoChapter[];
 };
 /**
- * Uma etapa do circuito. São três eventos independentes (deck, slide 03): cada
- * um tem data, local, link de venda e regulamento próprios.
+ * Uma etapa do circuito. Cada etapa é um evento independente, com data, local,
+ * link de venda e regulamento próprios. Em 2027 há uma só, em Caiobá.
  *
  * Campos `null` NÃO são bug: são o estado "a confirmar". O componente troca o
  * dado por um rótulo honesto ("data a definir") e nunca por um palpite.
@@ -180,7 +182,8 @@ export type Etapa = {
   city: string;
   tagline: string;
   description: string;
-  /** ISO 8601 com fuso de Brasília, ou null enquanto não confirmada. */
+  /** ISO 8601 com fuso de Brasília, só o dia ("2027-01-24") enquanto não há
+   *  horário confirmado, ou null enquanto a data não for confirmada. */
   date: string | null;
   startTime: string | null;
   /** Arena / local de largada. */

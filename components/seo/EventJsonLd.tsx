@@ -5,10 +5,11 @@ import type { Etapa } from "@/data/types";
  * Dados estruturados (schema.org).
  *
  * O circuito é uma `EventSeries`; cada etapa é um `SportsEvent` próprio
- * (`subEvent`), porque são três eventos independentes, em cidades e datas
- * diferentes.
+ * (`subEvent`): cada etapa é um evento independente, com cidade e data
+ * próprias. Em 2027 a série tem uma etapa só, Caiobá.
  *
- * `startDate` só sai quando a etapa tem data confirmada (PENDÊNCIA 2):
+ * `startDate` só sai quando a etapa tem data confirmada (só o dia, enquanto
+ * o horário não for confirmado — schema.org aceita Date sem hora):
  * schema.org não aceita "janeiro de 2027" como Date, e um palpite marcaria a
  * data errada para o buscador. Sem `offers` pelo mesmo motivo: exige preço.
  */
@@ -53,7 +54,7 @@ function JsonLd({ data }: { data: unknown }) {
   );
 }
 
-/** Home: a série com as três etapas. */
+/** Home: a série com a(s) etapa(s). */
 export function EventJsonLd() {
   return (
     <JsonLd

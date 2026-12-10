@@ -14,7 +14,7 @@ import { EventJsonLd, FaqJsonLd } from "@/components/seo/EventJsonLd";
  * Home do Circuito Verão 2027.
  *
  * A ordem vende o circuito antes da prova: a promessa ("o verão em
- * movimento"), o conceito, as três etapas (a informação que decide), os
+ * movimento"), o conceito, a etapa de Caiobá (a informação que decide), os
  * números, o fim de semana inteiro, o Verão Maior como argumento de viagem, o
  * legado, e só então o pedido de contato — quando a pessoa já sabe o que vai
  * encontrar. FAQ e fecho no fim.

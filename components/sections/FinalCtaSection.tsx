@@ -44,11 +44,14 @@ export function FinalCtaSection() {
         <Headline
           lines={finalCta.lines}
           as="h2"
-          /* Cada linha inteira numa linha: "TRÊS FINS DE SEMANA." é a mais longa
-             (20 caracteres) e avança ~19em na Archivo expandida em 800 —
-             medido no navegador. Teto 3.75rem cabe no container de 82rem;
-             4.4vw cabe nos ~88% úteis de qualquer celular. */
-          className="mt-8 text-[clamp(1rem,4.4vw,3.75rem)]"
+          /* Cada linha inteira numa linha: "UM FIM DE SEMANA INCRÍVEL." é a mais
+             longa (26 caracteres) e avança ~19,4em — medido no navegador
+             (899px em 46,4px). 4.2vw cabe nos ~88% úteis de um celular de
+             320px; o teto 3.75rem dá ~1160px, dentro do container de 82rem.
+             O piso fica abaixo de 1rem de propósito: com 1rem, em 320px a
+             linha passava da coluna e quebrava em duas. Remeça no navegador
+             se o texto mudar. */
+          className="mt-8 text-[clamp(0.65rem,4.2vw,3.75rem)]"
         />
 
         <p

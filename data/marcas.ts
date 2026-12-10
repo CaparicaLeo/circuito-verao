@@ -1,8 +1,11 @@
 import type { HeadlineLine, IconItem, Media, SectionIntro, StatItem } from "./types";
 
 /**
- * Página /marcas — a versão web do deck comercial "CIRCUITO VERÃO" (slides
- * 07 a 11), para patrocinadores, prefeituras e parceiros.
+ * Página /marcas — a versão web da apresentação comercial "CIRCUITO VERÃO
+ * CAIOBA+thome" (dez/2026, slides 05 a 11), para patrocinadores, prefeituras
+ * e parceiros. A edição 2027 é uma etapa só, em Caiobá: entram os números da
+ * etapa e de Matinhos, e saem os totais de "três/quatro etapas" e as outras
+ * cidades, que a apresentação usa para 2028.
  *
  * Os números são os do deck, com a ressalva que o próprio deck faz: são
  * projeção e referência histórica, não faturamento garantido. Campo que o
@@ -20,13 +23,13 @@ export const marcas = {
     /** O <h1> da página. */
     headline: "Circuito Verão 2027 para marcas e parceiros",
     description:
-      "Presença territorial, experiências ao vivo e contato com o consumidor em momentos de lazer e bem-estar, nas três etapas do litoral do Paraná.",
+      "Presença territorial, experiências ao vivo e contato com o consumidor em momentos de lazer e bem-estar, na etapa de Caiobá, em 24 de janeiro de 2027.",
     cta: "Falar com o comercial",
     media: {
-      src: "/images/ponte-por-do-sol.webp",
-      alt: "Ponte estaiada de Guaratuba sobre a baía ao pôr do sol, com a serra ao fundo",
-      width: 2400,
-      height: 1322,
+      src: "/images/chegada-fita.webp",
+      alt: "Corredora com a camiseta do Circuito Verão rompendo a fita de chegada ao pôr do sol",
+      width: 1800,
+      height: 1013,
     } satisfies Media,
   },
 
@@ -36,7 +39,7 @@ export const marcas = {
       eyebrow: "Quem estará na orla · Verão Maior Paraná",
       title: "A orla mais cheia do ano",
       description:
-        "Nos fins de semana das etapas, a referência é de mais de 510 mil pessoas na orla, além das 9 mil do próprio circuito.",
+        "O palco do Verão Maior em Caiobá recebeu cerca de 452 mil pessoas por fim de semana em 2026. É esse o público na orla no fim de semana da etapa.",
     } satisfies SectionIntro,
     lead: {
       id: "total",
@@ -46,30 +49,28 @@ export const marcas = {
     } satisfies StatItem,
     cities: [
       { id: "matinhos", value: "2,26 mi", label: "Matinhos · palco em Caiobá", detail: "Cerca de 452 mil por fim de semana." },
-      { id: "pontal", value: "304 mil", label: "Pontal do Paraná", detail: "Cerca de 61 mil por fim de semana." },
-      { id: "guaratuba", value: "Arena fixa", label: "Guaratuba", detail: "Sem palco principal em 2026." },
     ] satisfies StatItem[],
     source:
-      "Fonte: Governo do Paraná, 09/02/2026. Médias por fim de semana são cálculo próprio (público de cada cidade dividido por cinco fins de semana). Soma de públicos dos shows, não de pessoas únicas.",
+      "Fonte: Governo do Paraná, 09/02/2026. A média por fim de semana é cálculo próprio (público de Matinhos dividido por cinco fins de semana). Soma de públicos dos shows, não de pessoas únicas.",
   },
 
-  /** Deck, slides 08 e 09. */
+  /** Apresentação, slides 08 e 09 — os números de uma etapa. */
   impact: {
     intro: {
       eyebrow: "Projeção",
       title: "Movimentação econômica potencial",
     } satisfies SectionIntro,
     items: [
-      { id: "total", value: "R$ 2,7 a 4,5 mi", label: "Nas três etapas", detail: "Estimativa de despesas diretas dos 9 mil visitantes do circuito." },
-      { id: "municipio", value: "R$ 0,9 a 1,5 mi", label: "Por município", detail: "Em despesas de visitantes vinculadas à etapa de cada cidade." },
-      { id: "impressoes", value: "520 mil", label: "Impactos presenciais", detail: "513 mil do Verão Maior nos fins de semana das etapas + 9 mil atletas e acompanhantes." },
+      { id: "etapa", value: "R$ 0,9 a 1,5 mi", label: "Na etapa de Caiobá", detail: "Em despesas de visitantes vinculadas à etapa." },
+      { id: "atletas", value: "1.000", label: "Atletas previstos · meta", detail: "Cada um com cerca de dois acompanhantes." },
       { id: "base", value: "130 mil", label: "Base histórica de inscritos", detail: "Pessoas na base da Thomé & Santos." },
+      { id: "contatos", value: "78 mil", label: "Contatos que recebem o calendário", detail: "Aceitaram receber as provas da Thomé & Santos." },
     ] satisfies StatItem[],
     premises:
-      "Premissas: 1.000 atletas por etapa, 2 acompanhantes por atleta, 2 dias de consumo, R$ 150 a 250 por pessoa por dia. Não é faturamento garantido nem impacto líquido, e não soma o público do Verão Maior. Uma impressão por pessoa presente; referência: público de 2026.",
+      "Premissas: 1.000 atletas na etapa, 2 acompanhantes por atleta, 2 dias de consumo, R$ 150 a 250 por pessoa por dia. Não é faturamento garantido nem impacto líquido, e não soma o público do Verão Maior.",
   },
 
-  /** Deck, slide 11 — seis formatos: a grade de 3 fecha em duas linhas. */
+  /** Apresentação, slide 11 — seis formatos: a grade de 3 fecha em duas linhas. */
   opportunities: {
     intro: {
       eyebrow: "Formatos",
@@ -77,9 +78,9 @@ export const marcas = {
     } satisfies SectionIntro,
     items: [
       { id: "sampling", icon: "gift", label: "Sampling", detail: "Produto na mão do atleta e da família." },
-      { id: "exposicao", icon: "box", label: "Exposição de produtos", detail: "Vitrine física em cada cidade-sede." },
+      { id: "exposicao", icon: "box", label: "Exposição de produtos", detail: "Vitrine física na arena da etapa." },
       { id: "arenas", icon: "flag", label: "Ativações nas arenas", detail: "Sua marca na largada e na chegada." },
-      { id: "digital", icon: "monitor", label: "Campanhas digitais", detail: "Comunicação ao longo das três etapas." },
+      { id: "digital", icon: "monitor", label: "Campanhas digitais", detail: "Comunicação antes, durante e depois da prova." },
       { id: "experiencias", icon: "star", label: "Experiências interativas", detail: "Contato direto em clima de lazer." },
       { id: "audiovisual", icon: "video", label: "Conteúdo audiovisual", detail: "Produção de imagens na orla." },
     ] satisfies IconItem[],
@@ -111,7 +112,7 @@ export const marcas = {
       email: "E-mail",
       phone: "Telefone / WhatsApp",
       message: "O que você procura?",
-      messagePlaceholder: "Ex.: presença nas três etapas, sampling na chegada, conteúdo…",
+      messagePlaceholder: "Ex.: sampling na chegada, ativação na arena, conteúdo…",
     },
     submitLabel: "Enviar",
     sendingLabel: "Enviando…",

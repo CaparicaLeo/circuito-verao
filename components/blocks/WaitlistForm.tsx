@@ -69,7 +69,10 @@ export function WaitlistForm({ className }: { className?: string }) {
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
   const [values, setValues] = useState({ name: "", email: "", whatsapp: "", city: "" });
-  const [selected, setSelected] = useState<string[]>([]);
+  // Com uma etapa só não há o que escolher: ela já vem marcada e a pergunta
+  // não aparece (ver o fieldset de etapas).
+  const singleEtapa = etapas.length === 1;
+  const [selected, setSelected] = useState<string[]>(singleEtapa ? [etapas[0].slug] : []);
   const [distance, setDistance] = useState("");
   const [notice, setNotice] = useState(false);
   const [partners, setPartners] = useState(false);
@@ -244,6 +247,7 @@ export function WaitlistForm({ className }: { className?: string }) {
         </datalist>
       </div>
 
+      {singleEtapa ? null : (
       <fieldset
         className="flex flex-col gap-3"
         aria-invalid={errors.etapas ? true : undefined}
@@ -285,6 +289,7 @@ export function WaitlistForm({ className }: { className?: string }) {
         </div>
         {fieldError("etapas")}
       </fieldset>
+      )}
 
       <fieldset
         className="flex flex-col gap-3"

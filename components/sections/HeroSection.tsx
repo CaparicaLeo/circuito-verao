@@ -14,8 +14,8 @@ import { useGsapScroll } from "@/lib/hooks/useGsapScroll";
 
 /**
  * Hero na composição da capa do deck e do save the date: a corredora em
- * silhueta contra o sol, a assinatura em amarelo grande sobre o céu e as três
- * etapas como selos logo abaixo da promessa.
+ * silhueta contra o sol, a assinatura em amarelo grande sobre o céu e a
+ * etapa como selo logo abaixo da promessa.
  *
  * A foto ocupa a seção inteira; o roxo sobe da base e da esquerda para o texto
  * ler sobre ela (no celular, só da base — a coluna de texto senta embaixo e o
@@ -93,12 +93,14 @@ export function HeroSection() {
           {hero.headline}
         </h1>
 
-        <p data-hero-fade className="mt-3 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
-          {hero.subheadline}
-        </p>
+        {/* O bordão em destaque e o parágrafo logo abaixo, no mesmo bloco. */}
+        <div data-hero-fade className="mt-3 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
+          <p className="font-semibold text-ink">{hero.subheadline[0]}</p>
+          <p className="mt-2">{hero.subheadline[1]}</p>
+        </div>
 
-        {/* As três etapas como selos — o rodapé da capa do deck. Cada uma leva
-            à própria página. */}
+        {/* A etapa como selo — o rodapé da capa da apresentação. Leva à página
+            da etapa; com mais etapas, cada uma vira um selo. */}
         <ul data-hero-fade className="mt-7 flex flex-wrap gap-2.5">
           {etapas.map((etapa) => (
             <li key={etapa.slug}>
@@ -121,7 +123,7 @@ export function HeroSection() {
             {registrationCta.label}
           </CTAButton>
           <CTAButton href="#etapas" variant="outline" animateIn={false}>
-            Ver as etapas
+            {etapas.length > 1 ? "Ver as etapas" : "Ver a etapa"}
           </CTAButton>
         </div>
       </div>

@@ -4,10 +4,11 @@ import { etapas } from "@/data/event";
  * Recebe o cadastro da lista de espera e grava no CRM da Thomé & Santos, na
  * lista do evento do circuito (`POST /api/events/{id}/lista-de-espera`).
  *
- * As três etapas dividem UM evento no CRM (`CRM_EVENT_ID`, o UUID no fim do
- * endereço da ficha). A API do CRM não tem campo de etapa, então as etapas
- * escolhidas vão no campo `distance`, antes da distância:
- * "Guaratuba, Caiobá · 10 km". É o que aparece na lista e na exportação, e dá
+ * O circuito tem UM evento no CRM (`CRM_EVENT_ID`, o UUID no fim do endereço
+ * da ficha). A API do CRM não tem campo de etapa, então a etapa vai no campo
+ * `distance`, antes da distância: "Caiobá · 10 km". Em 2027 só existe Caiobá;
+ * quando o circuito tiver mais etapas, as escolhidas entram separadas por
+ * vírgula. É o que aparece na lista e na exportação, e dá
  * para filtrar por texto. Se um dia cada etapa ganhar o seu evento no CRM, a
  * troca é aqui.
  *
@@ -70,7 +71,7 @@ export async function POST(request: Request) {
     chosen.length > 0 &&
     body.aceite_aviso === true;
   if (!valid) return Response.json({ ok: false }, { status: 422 });
-  // Na ordem do circuito (01, 02, 03), não na ordem em que foram marcadas.
+  // Na ordem do circuito (01, 02…), não na ordem em que foram marcadas.
   const etapasLabel = etapas
     .filter((e) => chosen.includes(e.slug))
     .map((e) => e.name)

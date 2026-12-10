@@ -7,7 +7,7 @@ import { etapaDateShort, etapas, event, mainNav } from "@/data/event";
 const navHref = (href: string) => (href.startsWith("/") ? href : `/${href}`);
 
 /**
- * Rodapé no roxo fundo: assinatura e organizador à esquerda, as três etapas
+ * Rodapé no roxo fundo: assinatura e organizador à esquerda, a(s) etapa(s)
  * ao centro, índice à direita.
  */
 export function SiteFooter() {
@@ -32,7 +32,9 @@ export function SiteFooter() {
         </div>
 
         <nav aria-label="Etapas">
-          <p className="label-condensed text-[0.65rem] text-ink-muted">As etapas</p>
+          <p className="label-condensed text-[0.65rem] text-ink-muted">
+            {etapas.length > 1 ? "As etapas" : "A etapa"}
+          </p>
           <ul className="mt-4 flex flex-col gap-3">
             {etapas.map((etapa) => (
               <li key={etapa.slug}>

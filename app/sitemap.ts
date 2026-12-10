@@ -6,7 +6,7 @@ import { getRegulamento } from "@/lib/regulamento";
 /** Refeito de hora em hora: o regulamento pode ser publicado sem deploy. */
 export const revalidate = 3600;
 
-/** Rotas: a home, as três etapas, marcas, a lista de espera, a política de privacidade e, quando houver documento, o regulamento. */
+/** Rotas: a home, a(s) etapa(s), marcas, a lista de espera, a política de privacidade e, quando houver documento, o regulamento. */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const regulamento = await getRegulamento();
 
