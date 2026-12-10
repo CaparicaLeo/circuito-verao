@@ -316,6 +316,13 @@ export const etapasSection = {
       "Caiobá recebe o Circuito Verão em 24 de janeiro de 2027, com provas de 5 e 10 km na orla.",
   } satisfies SectionIntro,
   cardCta: "Conhecer a etapa",
+  /** Mockup da camisa oficial (amarela, logo roxo), ao lado do título. */
+  shirt: {
+    src: "/images/camisa-circuito-verao.webp",
+    alt: "Camiseta amarela do Circuito Verão com o logo roxo no peito",
+    width: 1000,
+    height: 1211,
+  } satisfies Media,
 };
 
 /* ---------------------------------------------------------------------------
