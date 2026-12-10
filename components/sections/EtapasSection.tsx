@@ -5,7 +5,7 @@ import Image from "next/image";
 import { EtapaCard } from "@/components/blocks/EtapaCard";
 import { Section } from "@/components/ui/Section";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { etapas, etapasSection } from "@/data/event";
+import { etapaPage, etapas, etapasSection } from "@/data/event";
 import { fadeUp } from "@/lib/animations/presets";
 import { useGsapScroll } from "@/lib/hooks/useGsapScroll";
 import { cn } from "@/lib/cn";
@@ -43,6 +43,32 @@ export function EtapasSection() {
           {etapas.map((etapa) => (
             <EtapaCard key={etapa.slug} etapa={etapa} cta={etapasSection.cardCta} wide={etapas.length === 1} />
           ))}
+        </div>
+
+        {/* Os percursos ficam fora do card: ele já é um link inteiro, e link
+            dentro de link é HTML inválido. Mesmos dados da página da etapa. */}
+        <div data-reveal className="mt-6 flex flex-col gap-4 rounded-card border border-line px-6 py-5 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+          <p className="label-condensed text-[0.7rem] text-accent-ink">{etapasSection.routesLabel}</p>
+          <ul className="flex flex-col gap-3 sm:flex-row sm:gap-4">
+            {etapaPage.races.map((race) =>
+              race.link ? (
+                <li key={race.id}>
+                  <a
+                    href={race.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="label-condensed inline-flex w-full items-center justify-between gap-4 rounded-control border border-line-strong px-5 py-3 text-xs text-ink transition-colors hover:border-accent hover:text-accent-ink sm:w-auto"
+                  >
+                    <span>
+                      <span className="text-accent-ink">{race.badge}</span> · {race.title}
+                    </span>
+                    <span className="sr-only"> (abre o Strava em nova aba)</span>
+                    <span aria-hidden>↗</span>
+                  </a>
+                </li>
+              ) : null,
+            )}
+          </ul>
         </div>
       </div>
     </Section>
